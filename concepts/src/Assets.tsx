@@ -16,6 +16,10 @@ import banner from '@left4craft/ui/assets/server-banner.png'
 import pine from '@left4craft/ui/assets/survival.png'
 import gem from '@left4craft/ui/assets/creative.png'
 import cap from '@left4craft/ui/assets/partygames.png'
+import bolt from '@left4craft/ui/assets/proxy.png'
+import portal from '@left4craft/ui/assets/hub.png'
+import globe from '@left4craft/ui/assets/website.png'
+import tome from '@left4craft/ui/assets/wiki.png'
 import wide from '@left4craft/ui/assets/market-wide.png'
 import medium from '@left4craft/ui/assets/market-medium.png'
 import compact from '@left4craft/ui/assets/market-compact.png'
@@ -29,10 +33,14 @@ const marks = [
   ['Lodge', 'lodge', lodge, lodgeTab],
   ['Sky island', 'islet', islet, isletTab],
 ] as const
-const modes = [
+const sprites = [
   ['Survival', 'survival', pine],
   ['Creative', 'creative', gem],
   ['Party Games', 'partygames', cap],
+  ['Velocity', 'proxy', bolt],
+  ['Hub', 'hub', portal],
+  ['Main website', 'website', globe],
+  ['Wiki', 'wiki', tome],
 ] as const
 const scenes = [
   ['Wide', '480 × 96', wide],
@@ -108,8 +116,9 @@ export function Assets({ selected, onSelect }: { selected: string; onSelect: (sr
           <small>468 × 60</small>
         </div>
       </Panel>
+      <h2>Service sprites</h2>
       <div className="marks modes-art">
-        {modes.map(([name, file, src]) => (
+        {sprites.map(([name, file, src]) => (
           <Panel key={file}>
             <img width={64} src={src} alt="" />
             <div>

@@ -161,6 +161,11 @@ export function ServiceGroup({ title, children }: { title: string; children: Rea
   )
 }
 
+// Decorative companion to a service name. New services default to the campfire.
+export function ServiceSprite({ service }: { service: string }) {
+  return <span className="l4c-sprite" aria-hidden data-service={service} />
+}
+
 export function ServiceRow({
   icon,
   name,

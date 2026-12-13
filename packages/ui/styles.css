@@ -165,12 +165,30 @@ a.l4c-button:active {
   image-rendering: pixelated;
   filter: drop-shadow(0 4px var(--l4c-background));
 }
+.l4c-sprite[data-service] {
+  background-image: url('./assets/favicon.png');
+}
+.l4c-sprite[data-service='proxy'] {
+  background-image: url('./assets/proxy.png');
+}
+.l4c-sprite[data-service='hub'] {
+  background-image: url('./assets/hub.png');
+}
+.l4c-sprite[data-service='website'] {
+  background-image: url('./assets/website.png');
+}
+.l4c-sprite[data-service='wiki'] {
+  background-image: url('./assets/wiki.png');
+}
+.l4c-sprite[data-service='survival'],
 .l4c-sprite[data-mode='survival'] {
   background-image: url('./assets/survival.png');
 }
+.l4c-sprite[data-service='creative'],
 .l4c-sprite[data-mode='creative'] {
   background-image: url('./assets/creative.png');
 }
+.l4c-sprite[data-service='partygames'],
 .l4c-sprite[data-mode='partygames'] {
   background-image: url('./assets/partygames.png');
 }

@@ -8,7 +8,7 @@ import {
   ServiceRow,
   StatusWindow,
   ThemeToggle,
-  ModeSprite,
+  ServiceSprite,
   PerformanceChart,
   ActivityList,
   Callout,
@@ -92,18 +92,26 @@ export const Navigation: Story = {
 }
 export const ServiceStates: Story = {
   render: () => {
-    const states: ServiceState[] = ['online', 'degraded', 'severe', 'offline', 'maintenance', 'unknown']
+    const services: [string, string, ServiceState][] = [
+      ['proxy', 'Velocity', 'online'],
+      ['hub', 'Hub', 'degraded'],
+      ['survival', 'Survival', 'severe'],
+      ['creative', 'Creative', 'offline'],
+      ['partygames', 'Party Games', 'maintenance'],
+      ['website', 'Main website', 'online'],
+      ['wiki', 'Wiki', 'unknown'],
+    ]
     return (
       <>
         <StatusLegend />
         <ServiceGroup title="Availability">
-          {states.map((state, i) => (
+          {services.map(([id, name, state]) => (
             <ServiceRow
-              key={state}
-              icon="L4"
-              name={'Service ' + (i + 1)}
+              key={id}
+              icon={<ServiceSprite service={id} />}
+              name={name}
               state={state}
-              days={i < 5 ? history : []}
+              days={state === 'unknown' ? [] : history}
               now={now}
             />
           ))}
@@ -138,7 +146,7 @@ export const ScheduledWork: Story = {
         />
         <ServiceGroup title="Minecraft">
           <ServiceRow
-            icon={<ModeSprite mode="survival" />}
+            icon={<ServiceSprite service="survival" />}
             name="Survival"
             href="#survival"
             state="maintenance"
@@ -148,7 +156,7 @@ export const ScheduledWork: Story = {
             now={now}
           />
           <ServiceRow
-            icon={<ModeSprite mode="partygames" />}
+            icon={<ServiceSprite service="partygames" />}
             name="Party Games"
             href="#partygames"
             state="online"

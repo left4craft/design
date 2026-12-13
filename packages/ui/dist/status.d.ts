@@ -43,6 +43,9 @@ export declare function ServiceGroup({ title, children }: {
     title: string;
     children: ReactNode;
 }): import("react").JSX.Element;
+export declare function ServiceSprite({ service }: {
+    service: string;
+}): import("react").JSX.Element;
 export declare function ServiceRow({ icon, name, state, href, external, reason, days, now, players, tps, mspt, }: {
     icon: ReactNode;
     name: string;

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Button, ButtonLink, GameModeCard, SearchField, ServerAddress, StoreBanner } from '@left4craft/ui'
+import { Button, ButtonLink, GameModeCard, SearchField, ServerAddress, ServiceSprite, StoreBanner } from '@left4craft/ui'
 
 const render = (component, props) => renderToStaticMarkup(createElement(component, props))
 test('actions preserve native semantics', () => {
@@ -27,11 +27,22 @@ test('server, mode and store text render without browser APIs', () => {
 test('art masters reproduce all checked-in exports', () => {
   execFileSync(process.execPath, [fileURLToPath(new URL('../art/draw.mjs', import.meta.url)), '--check'])
 })
+test('service sprites decorate adjacent labels without duplicating their accessible names', () => {
+  for (const service of ['proxy', 'hub', 'survival', 'creative', 'partygames', 'website', 'wiki']) {
+    const html = render(ServiceSprite, { service })
+    assert.match(html, /aria-hidden="true"/)
+    assert.ok(html.includes('data-service="' + service + '"'))
+  }
+})
 const sizes = {
   'server-icon': [64, 64],
   monogram: [64, 64],
   favicon: [16, 16],
   'server-banner': [468, 60],
+  proxy: [16, 16],
+  hub: [16, 16],
+  website: [16, 16],
+  wiki: [16, 16],
   survival: [16, 16],
   creative: [16, 16],
   partygames: [16, 16],
@@ -57,6 +68,10 @@ for (const [name, expected] of Object.entries(sizes)) {
     if (width === 16) {
       assert.ok(transparent > 0 && transparent < 192)
       assert.ok(colors.size <= 16)
+      for (let y = 0; y < height; y++) {
+        assert.equal(data[(y * width) * 4 + 3], 0)
+        assert.equal(data[(y * width + width - 1) * 4 + 3], 0)
+      }
     } else assert.equal(transparent, 0)
   })
 }

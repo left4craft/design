@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react'
 import {
   ActivityList,
   ButtonLink,
-  ModeSprite,
+  ServiceSprite,
   Panel,
   StatusHero,
   PerformanceChart,
@@ -16,16 +16,16 @@ import {
   type ServiceDay,
   type ServiceState,
 } from '@left4craft/ui'
-import { ArrowLeft, BookOpen, Server, Landmark, Globe } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 
 const services = [
-  { id: 'proxy', name: 'Velocity', icon: <Server />, players: 38 },
-  { id: 'hub', name: 'Hub', icon: <Landmark />, players: 3 },
-  { id: 'survival', name: 'Survival', icon: <ModeSprite mode="survival" />, players: 22 },
-  { id: 'creative', name: 'Creative', icon: <ModeSprite mode="creative" />, players: 5 },
-  { id: 'partygames', name: 'Party Games', icon: <ModeSprite mode="partygames" />, players: 8 },
-  { id: 'website', name: 'Main website', icon: <Globe />, url: 'https://www.left4craft.org/' },
-  { id: 'wiki', name: 'Wiki', icon: <BookOpen />, url: 'https://wiki.left4craft.org/' },
+  { id: 'proxy', name: 'Velocity', players: 38 },
+  { id: 'hub', name: 'Hub', players: 3 },
+  { id: 'survival', name: 'Survival', players: 22 },
+  { id: 'creative', name: 'Creative', players: 5 },
+  { id: 'partygames', name: 'Party Games', players: 8 },
+  { id: 'website', name: 'Main website', url: 'https://www.left4craft.org/' },
+  { id: 'wiki', name: 'Wiki', url: 'https://wiki.left4craft.org/' },
 ]
 const formatTime = (t: number) =>
   new Date(t).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
@@ -99,7 +99,7 @@ export function Network({ id }: { id?: string }) {
             <ServiceRow
               key={s.id}
               name={s.name}
-              icon={s.icon}
+              icon={<ServiceSprite service={s.id} />}
               players={s.players}
               tps={s.players != null && s.id !== 'proxy' ? 20 : undefined}
               mspt={selected && s.players != null && s.id !== 'proxy' ? 14.6 : undefined}

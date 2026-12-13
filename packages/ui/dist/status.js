@@ -63,6 +63,10 @@ export function ServiceGroup({ title, children }) {
     const id = useId();
     return (_jsxs("div", { className: "l4c-service-group", children: [_jsxs("div", { children: [_jsx("h2", { id: id, children: title }), _jsx("small", { children: "90-day uptime" })] }), _jsx(Panel, { "aria-labelledby": id, children: children })] }));
 }
+// Decorative companion to a service name. New services default to the campfire.
+export function ServiceSprite({ service }) {
+    return _jsx("span", { className: "l4c-sprite", "aria-hidden": true, "data-service": service });
+}
 export function ServiceRow({ icon, name, state, href, external, reason, days, now, players, tps, mspt, }) {
     const detail = [
         players !== undefined && (players ?? '—') + (players === 1 ? ' player' : ' players'),
