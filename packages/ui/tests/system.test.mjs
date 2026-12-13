@@ -28,7 +28,8 @@ test('art masters reproduce all checked-in exports', () => {
   execFileSync(process.execPath, [fileURLToPath(new URL('../art/draw.mjs', import.meta.url)), '--check'])
 })
 test('service sprites decorate adjacent labels without duplicating their accessible names', () => {
-  for (const service of ['proxy', 'hub', 'survival', 'creative', 'partygames', 'website', 'wiki']) {
+  const services = ['proxy', 'hub', 'survival', 'creative', 'partygames', 'website', 'wiki', 'links', 'downloads']
+  for (const service of services) {
     const html = render(ServiceSprite, { service })
     assert.match(html, /aria-hidden="true"/)
     assert.ok(html.includes('data-service="' + service + '"'))
@@ -43,6 +44,8 @@ const sizes = {
   hub: [16, 16],
   website: [16, 16],
   wiki: [16, 16],
+  links: [16, 16],
+  downloads: [16, 16],
   survival: [16, 16],
   creative: [16, 16],
   partygames: [16, 16],

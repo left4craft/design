@@ -26,6 +26,8 @@ const services = [
   { id: 'partygames', name: 'Party Games', players: 8 },
   { id: 'website', name: 'Main website', url: 'https://www.left4craft.org/' },
   { id: 'wiki', name: 'Wiki', url: 'https://wiki.left4craft.org/' },
+  { id: 'links', name: 'Short links', url: 'https://l4c.link/' },
+  { id: 'downloads', name: 'Downloads', url: 'https://left4craft.download/' },
 ]
 const formatTime = (t: number) =>
   new Date(t).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })

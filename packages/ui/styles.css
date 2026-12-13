@@ -180,6 +180,12 @@ a.l4c-button:active {
 .l4c-sprite[data-service='wiki'] {
   background-image: url('./assets/wiki.png');
 }
+.l4c-sprite[data-service='links'] {
+  background-image: url('./assets/links.png');
+}
+.l4c-sprite[data-service='downloads'] {
+  background-image: url('./assets/downloads.png');
+}
 .l4c-sprite[data-service='survival'],
 .l4c-sprite[data-mode='survival'] {
   background-image: url('./assets/survival.png');

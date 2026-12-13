@@ -20,6 +20,8 @@ import bolt from '@left4craft/ui/assets/proxy.png'
 import portal from '@left4craft/ui/assets/hub.png'
 import globe from '@left4craft/ui/assets/website.png'
 import tome from '@left4craft/ui/assets/wiki.png'
+import chain from '@left4craft/ui/assets/links.png'
+import chest from '@left4craft/ui/assets/downloads.png'
 import wide from '@left4craft/ui/assets/market-wide.png'
 import medium from '@left4craft/ui/assets/market-medium.png'
 import compact from '@left4craft/ui/assets/market-compact.png'
@@ -41,6 +43,8 @@ const sprites = [
   ['Hub', 'hub', portal],
   ['Main website', 'website', globe],
   ['Wiki', 'wiki', tome],
+  ['Short links', 'links', chain],
+  ['Downloads', 'downloads', chest],
 ] as const
 const scenes = [
   ['Wide', '480 × 96', wide],

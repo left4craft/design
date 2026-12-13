@@ -100,6 +100,8 @@ export const ServiceStates: Story = {
       ['partygames', 'Party Games', 'maintenance'],
       ['website', 'Main website', 'online'],
       ['wiki', 'Wiki', 'unknown'],
+      ['links', 'Short links', 'online'],
+      ['downloads', 'Downloads', 'online'],
     ]
     return (
       <>
