@@ -22,7 +22,7 @@ Open `concepts/dist/index.html` directly for the offline explorer. Select **Migr
 | `pnpm storybook` | Start the component workbench on port 6006 |
 | `pnpm ui:watch` | Rebuild TypeScript while editing library components in a second terminal |
 | `pnpm build:storybook` | Type-check and build the workbench into `storybook-static/` |
-| `pnpm art` | Regenerate the 19 native PNGs from their pixel masters |
+| `pnpm art` | Regenerate the native PNGs and favicon from their pixel masters |
 | `pnpm test` | Check component markup, palette contrast, artwork dimensions, alpha and reproducibility |
 
 ## Use in another repository
@@ -66,6 +66,25 @@ export function StartPlaying() {
 }
 ```
 
+## Animated page headers
+
+Choose a scene in **Ember Pixel → Page landscapes** in Storybook. Import it directly in the route that uses it so the other illustrations stay out of that page's bundle.
+
+```tsx
+import { PageHero, ServerAddress } from '@left4craft/ui'
+import { join } from '@left4craft/ui/scenes/join'
+
+export function JoinHeader() {
+  return (
+    <PageHero scene={join} title="Join Left4Craft">
+      <ServerAddress />
+    </PageHero>
+  )
+}
+```
+
+`PageHero` renders the page's `h1`. Children are optional. Use `<Landscape draw={join} />` for the full illustration without a heading. Both components support `animated={false}` and pause for reduced motion, hidden tabs and offscreen canvases. The [migration map](docs/migration.md) lists the scenes by route.
+
 ## Cutting a Git release
 
 The root manifest exports the library from `packages/ui`. The local explorer uses `workspace:*`. Keep the compiled JavaScript and declarations under `packages/ui/dist` in Git so consumers can disable install scripts. The preview build is named `build:preview` to avoid npm running dependency preparation for a root `build` script.
@@ -88,11 +107,12 @@ The root manifest exports the library from `packages/ui`. The local explorer use
 
 ## Library boundaries
 
-The [React entry point](packages/ui/src/index.ts) exposes 49 components. Read the [migration map](docs/migration.md) for route coverage, data contracts, and examples.
+The [React entry point](packages/ui/src/index.ts) exports the shared components. Read the [migration map](docs/migration.md) for route coverage, data contracts, and examples.
 
 | Module | Contents |
 | --- | --- |
 | [Core](packages/ui/src/core.tsx) | Buttons, panels, badges, address copying, mode cards and scenes |
+| [Page headers](packages/ui/src/PageHero.tsx) | Responsive page titles and animated [landscapes](packages/ui/src/scenes) |
 | [Patterns](packages/ui/src/patterns.tsx) | Navigation, forms, dialog, tables, pagination, guide navigation, commands and article styles |
 | [Commerce](packages/ui/src/commerce.tsx) | Sign-in, account actions, products, cart, recipient verification and voting links |
 | [Records](packages/ui/src/records.tsx) | Moderation, purchase history, elapsed time and gallery controls |

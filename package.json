@@ -21,6 +21,10 @@
     "./styles.css": "./packages/ui/styles.css",
     "./tailwind.css": "./packages/ui/tailwind.css",
     "./tokens.css": "./packages/ui/tokens.css",
+    "./scenes/*": {
+      "types": "./packages/ui/dist/scenes/*.d.ts",
+      "import": "./packages/ui/dist/scenes/*.js"
+    },
     "./assets/*": "./packages/ui/assets/*"
   },
   "scripts": {

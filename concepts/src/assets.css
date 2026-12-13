@@ -116,6 +116,20 @@
 .artboard h2 {
   margin: 42px 0 8px;
 }
+.artboard .page-scenes {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 24px;
+}
+.artboard .page-scenes figure {
+  margin: 0;
+  font-weight: 700;
+}
+.artboard .page-scenes canvas {
+  border-radius: var(--l4c-control-radius);
+  margin-bottom: 8px;
+}
 @media (max-width: 920px) {
   .artboard .marks {
     gap: 10px;

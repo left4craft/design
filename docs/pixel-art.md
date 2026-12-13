@@ -15,6 +15,7 @@ Ember Pixel should feel like coming back to a small lakeside server at sunset. S
 | Wide market | 480 × 96 | Stall centers at x = 65 and 415. Keep the center 50% clear through the top 55% of the image. |
 | Medium market | 320 × 104 | Stall centers at x = 44 and 276. Bring trees toward the edges. |
 | Compact market | 180 × 128 | Put stalls at the bottom. Reserve the upper 38% for text. |
+| Page or status header | 320 × 96 | Center the subject near (220, 50). Keep important features between x = 145–285 and y = 20–80. The left edge fades on desktop and the top fades on phones. |
 | Homepage | Responsive canvas | Draw the full sky and both banks for the actual aspect ratio. Keep the fire and cabin low on opposite sides. |
 
 The store uses container widths of 860px and 560px to switch compositions. Test one pixel either side of each breakpoint. Use the complete image at its natural ratio. A central crop would lose the stalls.
@@ -70,6 +71,13 @@ The [Campfire component](../packages/ui/src/Campfire.tsx) draws the whole scene 
 | Chimney | Let small translucent puffs rise over six seconds in the same breeze as the sparks. |
 
 Use animated landscapes sparingly. A still image keeps small icons, server listings and product choices easy to compare. Use `<Campfire animated={false} />` for a static render. The component honors changes to `prefers-reduced-motion` and pauses when the scene scrolls out of view or the document is hidden. Test those transitions, then inspect at least one loop on narrow and wide screens.
+
+### Adding a page landscape
+
+1. Add a named drawing function in [scenes](../packages/ui/src/scenes) using the same name as its file. Start with [the covered bridge](../packages/ui/src/scenes/join.ts). Use a fixed seed and draw the full canvas on each frame. Keep the seed independent of the animation.
+2. Use `frames` from `./pixel.js` for the 12-second loop. Frame 96 should reproduce frame zero. The [shared canvas](../packages/ui/src/Landscape.tsx) handles timing, visibility and motion preferences.
+3. Run `pnpm ui` to generate the JavaScript and declaration, then add the import to [the gallery](../concepts/src/pageScenes.ts). The explorer shows full frames and Storybook shows the header crops. Only the gallery needs every scene at once.
+4. Check the first frame and the loop in both displays. Test the header at container widths of 320, 680, 681 and 1160 pixels. Run `pnpm test` and include the source and compiled files together.
 
 ## Briefs for new artwork
 

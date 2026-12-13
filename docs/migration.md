@@ -1,6 +1,6 @@
 # Ember Pixel migration map
 
-The design workspace provides 49 React components. The applications own routing, data, content, permissions and external services. The sample pages use local state and fixtures. No sign-in emails, orders, votes or service requests are sent by the components. Voting links open the existing external directories when selected.
+The applications own routing, data, content, permissions and external services. The sample pages use local state and fixtures. No sign-in emails, orders, votes or service requests are sent by the components. Voting links open the existing external directories when selected.
 
 Run `pnpm build:preview` in the design repo. Open `concepts/dist/migration.html` or choose **Migration** in the first selector of the design explorer. Use the top-right selector to jump between examples. Desktop and phone renders are linked below.
 
@@ -23,6 +23,29 @@ Reviewed the public routes and components in `left4web/pages` and `left4web/comp
 In **Store & checkout**, try a one-time purchase and a recurring rank. Enter **Alex** to exercise a successful fixture lookup. Any other name shows the error state. Changing the name clears the verified player and confirmation boxes. The cart uses integer minor units, accepts a formatting callback and emits quantity zero to request removal. Retain the store's own price feed, username validation, checkout redirect, receipt URLs and billing portal. The sample account and prices are illustrative.
 
 The moderation view demonstrates client filtering on fixtures. Use the actual application's paged results when connecting it. Pagination is one-based. Adapt server page numbering at the boundary. The record ID is separate from the player UUID. PlayerIdentity accepts a resolved image URL. Keep skin rendering and any interactive 3D head in the website.
+
+### Website illustrations
+
+The [PageHero example](../README.md#animated-page-headers) pairs a scene with one live title. Keep the title specific to the task. For example, use “Purchase history” once in the header and go straight to the receipts. The artwork is decorative and should never carry prices, status or instructions.
+
+| Route or view | Scene export | Illustration |
+| --- | --- | --- |
+| `/` | `Campfire` from the main package | Lakeside campsite |
+| `/join` | `join` | Covered bridge |
+| `/login` | `login` | Mailbox |
+| `/vote` | `vote` | Balloon fair |
+| `/vote/finished` | `festival` | Lanterns above the lake |
+| `/shop` | `ranks` | Hilltop keep |
+| `/shop/products` | `market` | Treasure stall |
+| `/shop/products/checkout` | `checkout` | Parcel cart |
+| `/shop/subscription/checkout` | `subscription` | Clock tower |
+| `/shop/success` | `delivery` | Cargo airship |
+| `/shop/history` | `history` | Shop ledger |
+| `/punishments` and paged lists | `moderation` | Watchtower |
+| Player history for or by a player | `records` | Archive |
+| Individual punishment | `report` | Sealed report |
+| `/privacy` | `privacy` | Hidden waterfall |
+| `/tos` | `terms` | Town hall |
 
 ## Wiki
 

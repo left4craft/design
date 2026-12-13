@@ -1,5 +1,6 @@
 import { Download, Flame } from 'lucide-react'
-import { Panel } from '@left4craft/ui'
+import { Landscape, Panel } from '@left4craft/ui'
+import { pageScenes } from './pageScenes'
 import flame from '@left4craft/ui/assets/server-icon.png'
 import mark from '@left4craft/ui/assets/monogram.png'
 import favicon from '@left4craft/ui/assets/favicon.png'
@@ -130,6 +131,15 @@ export function Assets({ selected, onSelect }: { selected: string; onSelect: (sr
               <small>16 × 16</small>
             </div>
           </Panel>
+        ))}
+      </div>
+      <h2>Page landscapes</h2>
+      <div className="page-scenes">
+        {pageScenes.map(([title, scene]) => (
+          <figure key={title}>
+            <Landscape draw={scene} />
+            <figcaption>{title}</figcaption>
+          </figure>
         ))}
       </div>
       <h2>Market at sunset</h2>
