@@ -1,0 +1,15 @@
+:root {
+  --l4c-primary: #4caf50;
+  --l4c-on-primary: #081d0e;
+  --l4c-background: #102625;
+  --l4c-panel: #203936;
+  --l4c-text: #fff5d8;
+  --l4c-muted: #bed0be;
+  --l4c-accent: #ffcb73;
+  --l4c-stroke: #fff5d81f;
+  --l4c-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --l4c-display: 'Jersey 10', sans-serif;
+  --l4c-control-radius: 10px;
+  --l4c-panel-radius: 16px;
+  --l4c-raised: inset 0 1px #fff5d84d, inset 0 -3px #10262542, 0 2px 3px #10262524;
+}

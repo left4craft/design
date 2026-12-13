@@ -1,0 +1,5 @@
+packages:
+  - packages/*
+  - concepts
+onlyBuiltDependencies:
+  - esbuild

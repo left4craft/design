@@ -1,0 +1,509 @@
+@font-face {
+  font-family: Fredoka;
+  src: url('@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2');
+  font-weight: 300 700;
+}
+
+/* Explorer controls. The font override only changes the hero headline. */
+.toolbar .groupPick,
+.toolbar .fontPick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.toolbar :is(.groupPick, .fontPick) select {
+  display: block;
+  max-width: none;
+  background: #29292e;
+  color: #f2f1f5;
+  font-size: 12px;
+  padding: 7px;
+  border: 1px solid #ffffff1a;
+  border-radius: 7px;
+}
+.toolbar .fontPick select {
+  width: 146px;
+}
+.toolbar .fontPick select:has(option[value='auto']:checked) {
+  width: 87px;
+}
+@media (max-width: 1100px) {
+  .toolbar .groupPick svg {
+    display: none;
+  }
+  .toolbar .themes {
+    gap: 0;
+  }
+  .toolbar .themes button {
+    padding-inline: 6px;
+  }
+  .toolbar .groupPick select {
+    width: 112px;
+  }
+}
+@media (max-width: 940px) {
+  .toolbar .groupPick select {
+    width: auto;
+  }
+}
+@media (max-width: 720px) {
+  .toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+  }
+  .toolbar .views {
+    grid-area: 1/2;
+  }
+  .toolbar .directionPick {
+    grid-area: 2/1;
+    max-width: none;
+    width: 100%;
+  }
+  .toolbar .groupPick select {
+    width: 100%;
+  }
+  .toolbar .fontPick {
+    justify-content: flex-end;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .toolbar .fontPick select,
+  .toolbar .fontPick select:has(option[value='auto']:checked) {
+    width: 100px;
+  }
+  .toolbar:not(:has(.fontPick)) .directionPick {
+    grid-column: 1/-1;
+  }
+  html {
+    scroll-padding-top: 92px;
+  }
+}
+
+/* Keep the scene, primary action and body copy consistent across studies. */
+.site[data-headline='ember'] .intro h1 {
+  font: 800 clamp(42px, 5.12vw, 77px)/1.04 var(--l4c-body);
+  letter-spacing: -0.055em;
+  text-shadow: 0 2px #fff5d846;
+}
+.site[data-headline='firefly'] .intro h1 {
+  font:
+    660 clamp(48px, 5.84vw, 89px)/0.94 Fredoka,
+    sans-serif;
+  letter-spacing: -0.028em;
+  text-shadow: 0 3px #fff5d877;
+}
+.site[data-headline='camp'] .intro h1 {
+  font-family: 'Jersey 10', sans-serif;
+  font-weight: 400;
+}
+:is(.ember, .firefly) header {
+  border-bottom: 4px solid var(--bg);
+  box-shadow: none;
+}
+:is(.ember, .firefly) .feature > .sceneSample {
+  padding: 0;
+}
+:is(.ember, .firefly) .btn {
+  gap: 9px;
+  min-height: 48px;
+}
+:is(.ember, .firefly) .btn.small {
+  min-height: 40px;
+}
+:is(.ember, .firefly) .secondary {
+  background: var(--panel);
+}
+:is(.ember, .firefly) .intro .actions {
+  margin: 24px 0 19px;
+}
+:is(.ember, .firefly) .intro p {
+  letter-spacing: -0.012em;
+}
+:is(.ember, .firefly) .sectionHead {
+  margin: 30px 0 22px;
+}
+:is(.ember, .firefly) .sectionHead span {
+  height: 1px;
+  box-shadow: none;
+}
+:is(.ember, .firefly) .samples h1 {
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: var(--tracking);
+}
+:is(.ember, .firefly) .samples h2 {
+  font-size: 31px;
+}
+:is(.ember, .firefly) .btn:active {
+  filter: brightness(0.97);
+  transform: translateY(2px);
+}
+
+/* Ember — Meadow's type with restrained rounding and a shallow lower edge. */
+.ember {
+  --title: var(--l4c-body);
+  --weight: 800;
+  --tracking: -0.04em;
+  --radius: 16px;
+  --btn: 10px;
+}
+.ember .brand {
+  font-size: 24px;
+}
+.ember h2 {
+  font-size: 33px;
+}
+.ember h3 {
+  font-size: 23px;
+}
+.ember .links {
+  font-size: 14px;
+}
+.ember .links a:hover {
+  text-decoration-color: var(--accent);
+}
+.ember .btn,
+.ember .btn.small {
+  font: 760 15px/1 var(--l4c-body);
+  border: 1px solid #10262563;
+  box-shadow:
+    inset 0 1px #fff5d84d,
+    inset 0 -3px #10262542,
+    0 2px 3px #10262524;
+}
+.ember .btn.small {
+  font-size: 14px;
+}
+.ember .secondary {
+  border-color: #fff5d82e;
+}
+.ember .eyebrow {
+  font:
+    21px/1 'Jersey 10',
+    sans-serif;
+  letter-spacing: 0.056em;
+  gap: 7px;
+}
+.ember .address {
+  background: var(--bg);
+  border: 1px solid #fff5d829;
+  box-shadow: none;
+  border-radius: var(--btn);
+  padding: 5px 6px 5px 14px;
+}
+.ember .address button {
+  border: 0;
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 7px 10px;
+  line-height: 1.15;
+}
+.ember .panel,
+.ember .tags span {
+  border: 1px solid #fff5d81f;
+  box-shadow: inset 0 1px #fff5d808;
+}
+.ember .tags span {
+  border-radius: 20px;
+  background: var(--bg);
+}
+.ember .mode {
+  grid-template-columns: 46px 1fr;
+  column-gap: 14px;
+}
+.ember .item {
+  width: 46px;
+  height: 46px;
+  box-shadow: none;
+  border-radius: 12px;
+  padding: 8px;
+  background: var(--bg);
+}
+.ember .modeArrow {
+  top: 34px;
+  right: 20px;
+  width: 20px;
+}
+.ember .sectionHead span {
+  background: #fff5d81c;
+}
+.ember .community {
+  border: 0;
+  background: none;
+  padding: 13px 0;
+}
+.ember .faces img {
+  border-radius: 10px;
+  border-color: var(--bg);
+}
+.ember .search {
+  box-shadow: none;
+}
+.ember .result {
+  border-color: #fff5d81d;
+}
+.ember .result svg:first-child {
+  color: var(--accent);
+}
+
+/* Firefly — soft type, generous curves and freestanding item illustrations. */
+.firefly {
+  --title: Fredoka, sans-serif;
+  --weight: 610;
+  --tracking: -0.013em;
+  --radius: 25px;
+  --btn: 40px;
+}
+.firefly .brand {
+  font-size: 29px;
+}
+.firefly .links {
+  font: 510 17px var(--title);
+  gap: clamp(17px, 2.75vw, 42px);
+}
+.firefly h2 {
+  font-size: 38px;
+}
+.firefly h3 {
+  font-size: 28px;
+}
+.firefly .eyebrow {
+  font: 560 17px/1 var(--title);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  gap: 6px;
+}
+.firefly .intro .eyebrow {
+  background: #fff5d866;
+  padding: 6px 14px;
+  border-radius: 24px;
+}
+.firefly .btn,
+.firefly .btn.small {
+  font: 600 19px/1 var(--title);
+  border: 0;
+  box-shadow:
+    inset 0 -4px #10262556,
+    inset 0 2px #fff5d838,
+    0 3px 0 #10262535;
+}
+.firefly .btn.small {
+  font-size: 17px;
+}
+.firefly .address {
+  border-radius: 30px;
+  box-shadow: none;
+  background: var(--bg);
+  border: 0;
+  padding: 5px 6px 5px 16px;
+}
+.firefly .address button {
+  background: var(--accent);
+  color: var(--ink);
+  border-radius: 20px;
+  line-height: 1;
+  padding: 8px 12px;
+  border: none;
+}
+.firefly .faces img {
+  border-radius: 50%;
+  width: 43px;
+}
+.firefly .panel {
+  border: 1px solid #fff5d817;
+  box-shadow: inset 0 -4px #10262555;
+}
+.firefly .sectionHead span {
+  background: none;
+}
+.firefly .sectionHead a {
+  font: 520 17px/1 var(--title);
+}
+.firefly .sectionHead {
+  margin-bottom: 34px;
+}
+.firefly .mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 0 24px 26px;
+}
+.firefly .mode p {
+  text-wrap: balance;
+}
+.firefly .modeArrow {
+  right: 20px;
+  top: 18px;
+  border-radius: 50%;
+  padding: 7px;
+  background: var(--bg);
+  width: 31px;
+  height: 31px;
+}
+.habitat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: -19px;
+  position: relative;
+}
+.firefly .habitat .item {
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 0 #102625);
+}
+.glint {
+  color: var(--accent);
+  font-size: 18px;
+  transform: translateY(10px);
+}
+.glint:last-child {
+  transform: translateY(-9px);
+  font-size: 23px;
+}
+.firefly .tags span {
+  border: 0;
+  box-shadow: none;
+  background: var(--bg);
+  font: 500 16px/1 Fredoka;
+}
+.firefly .search {
+  border-radius: 25px;
+  padding-inline: 20px;
+  box-shadow: none;
+}
+.firefly .result {
+  border: 0;
+  font: 500 17px var(--title);
+  border-radius: 30px;
+  padding-inline: 14px;
+}
+.firefly .result:hover {
+  background: var(--bg);
+}
+.firefly .result svg:first-child {
+  color: var(--accent);
+}
+@media (max-width: 1130px) {
+  .ember .modeArrow {
+    top: 20px;
+  }
+  .firefly .habitat .item {
+    width: 59px;
+    height: 59px;
+  }
+  .firefly .modeArrow {
+    top: 12px;
+    right: 13px;
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+  }
+  .firefly .mode {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .site[data-headline='ember'] .intro h1 {
+    font-size: clamp(27px, 8.9vw, 53px);
+  }
+  .site[data-headline='firefly'] .intro h1 {
+    font-size: clamp(30px, 10vw, 60px);
+  }
+  :is(.ember, .firefly) .intro p {
+    font-size: 14px;
+  }
+  :is(.ember, .firefly) .brand {
+    font-size: 21px;
+  }
+  :is(.ember, .firefly) .btn,
+  :is(.ember, .firefly) .btn.small {
+    font-size: 13px;
+  }
+  :is(.ember, .firefly) .btn.small {
+    min-height: 36px;
+  }
+  :is(.ember, .firefly) .samples h1 {
+    font-size: 39px;
+  }
+  :is(.ember, .firefly) h2,
+  :is(.ember, .firefly) .samples h2 {
+    font-size: clamp(22px, 6.6vw, 30px);
+  }
+  :is(.ember, .firefly) .sectionHead a {
+    font-size: 11px;
+  }
+  :is(.ember, .firefly) .sectionHead {
+    gap: 11px;
+  }
+  .ember .brand {
+    font-size: 19px;
+  }
+  .ember .modeArrow {
+    top: 29px;
+  }
+  .ember .mode {
+    display: grid;
+  }
+  .ember .mode h3 {
+    font-size: 21px;
+  }
+  .ember .eyebrow {
+    font-size: 18px;
+  }
+  .firefly .modes {
+    gap: 36px;
+  }
+  .firefly .btn,
+  .firefly .btn.small {
+    font-size: 16px;
+  }
+  .firefly .sectionHead a {
+    font-size: 14px;
+  }
+  .firefly .sectionHead {
+    margin-bottom: 36px;
+  }
+  .firefly .mode {
+    padding-inline: 23px;
+  }
+  .firefly .eyebrow {
+    font-size: 15px;
+  }
+  .firefly .address button {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 370px) {
+  .ember .mode h3 {
+    font-size: 19px;
+  }
+  .ember .modeArrow {
+    right: 12px;
+  }
+  :is(.ember, .firefly) .address {
+    padding-left: 9px;
+    gap: 6px;
+  }
+  :is(.ember, .firefly) .address button {
+    padding-inline: 7px;
+  }
+  .firefly .sectionHead a {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.ember, .firefly) .mode:hover,
+  :is(.ember, .firefly) .btn:active {
+    transform: none;
+  }
+}

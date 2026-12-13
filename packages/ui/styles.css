@@ -1,0 +1,282 @@
+@import '@fontsource-variable/plus-jakarta-sans/index.css';
+@import '@fontsource/jersey-10/latin-400.css';
+@import './tokens.css';
+
+:where(.l4c-button, .l4c-address, .l4c-panel, .l4c-badge, .l4c-search, .l4c-market) {
+  box-sizing: border-box;
+  font-family: var(--l4c-body);
+  color: var(--l4c-text);
+}
+:is(.l4c-button, .l4c-mode, .l4c-address button):focus-visible,
+.l4c-search:focus-within {
+  outline: 3px solid var(--l4c-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--l4c-on-primary);
+}
+.l4c-button,
+.l4c-badge,
+.l4c-address,
+.l4c-address button,
+.l4c-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.l4c-button {
+  min-height: 48px;
+  padding: 10px 24px;
+  cursor: pointer;
+  text-decoration: none;
+  vertical-align: middle;
+  font: 760 15px/1.2 var(--l4c-body);
+  border-radius: var(--l4c-control-radius);
+  border: 1px solid #10262563;
+  color: var(--l4c-on-primary);
+  background: var(--l4c-primary);
+  box-shadow: var(--l4c-raised);
+}
+.l4c-button[data-variant='secondary'] {
+  border-color: #fff5d82e;
+  color: var(--l4c-text);
+  background: var(--l4c-panel);
+}
+.l4c-button[data-size='small'] {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.l4c-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: none;
+}
+.l4c-button:enabled:hover,
+a.l4c-button:hover,
+.l4c-address button:hover {
+  filter: brightness(1.1);
+}
+.l4c-button:enabled:active,
+a.l4c-button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.l4c-address,
+.l4c-search,
+.l4c-badge {
+  border: 1px solid var(--l4c-stroke);
+  border-radius: var(--l4c-control-radius);
+  background: var(--l4c-background);
+  max-width: 100%;
+}
+.l4c-address {
+  flex-wrap: wrap;
+  padding: 5px 6px 5px 14px;
+  gap: 6px 14px;
+}
+.l4c-address code {
+  font: 600 14px/1.5 var(--l4c-body);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.l4c-address button {
+  background: var(--l4c-panel);
+  cursor: pointer;
+  color: var(--l4c-accent);
+  border: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font: 700 13px/1.2 var(--l4c-body);
+}
+.l4c-panel {
+  background: var(--l4c-panel);
+  border: 1px solid var(--l4c-stroke);
+  box-shadow: inset 0 1px #fff5d808;
+  border-radius: var(--l4c-panel-radius);
+  padding: 24px;
+}
+.l4c-badge {
+  font: 650 13px/1.3 var(--l4c-body);
+  border-radius: 99px;
+  padding: 7px 12px;
+}
+.l4c-search {
+  width: 100%;
+  padding: 12px 16px;
+  justify-content: start;
+  color: var(--l4c-muted);
+}
+.l4c-search input {
+  min-width: 0;
+  width: 100%;
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--l4c-text);
+  font: 500 16px/1.5 var(--l4c-body);
+}
+.l4c-search input::placeholder {
+  color: var(--l4c-muted);
+}
+.l4c-mode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px 26px;
+  gap: 8px;
+  text-decoration: none;
+}
+.l4c-mode:hover {
+  border-color: var(--l4c-accent);
+  filter: none;
+}
+.l4c-mode > h3 {
+  margin: 3px 0 0;
+  font: 800 23px/1.2 var(--l4c-body);
+  letter-spacing: -0.04em;
+}
+.l4c-mode > p {
+  margin: 0;
+  color: var(--l4c-muted);
+  text-wrap: balance;
+  font: 500 15px/1.55 var(--l4c-body);
+}
+.l4c-mode > svg {
+  box-sizing: border-box;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--l4c-background);
+  border-radius: 50%;
+  padding: 7px;
+  color: var(--l4c-accent);
+}
+.l4c-sprite {
+  display: inline-block;
+  width: 64px;
+  height: 64px;
+  position: relative;
+  background: center/100% no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px var(--l4c-background));
+}
+.l4c-sprite[data-mode='survival'] {
+  background-image: url('./assets/survival.png');
+}
+.l4c-sprite[data-mode='creative'] {
+  background-image: url('./assets/creative.png');
+}
+.l4c-sprite[data-mode='partygames'] {
+  background-image: url('./assets/partygames.png');
+}
+.l4c-mode .l4c-sprite {
+  margin-top: -20px;
+}
+.l4c-mode .l4c-sprite::before,
+.l4c-mode .l4c-sprite::after {
+  content: '';
+  position: absolute;
+  background: var(--l4c-accent);
+  width: 12px;
+  height: 12px;
+  clip-path: polygon(
+    33% 0,
+    67% 0,
+    67% 33%,
+    100% 33%,
+    100% 67%,
+    67% 67%,
+    67% 100%,
+    33% 100%,
+    33% 67%,
+    0 67%,
+    0 33%,
+    33% 33%
+  );
+  left: -24px;
+  top: 38px;
+}
+.l4c-mode .l4c-sprite::after {
+  left: auto;
+  right: -22px;
+  top: 17px;
+  width: 9px;
+  height: 9px;
+}
+
+/* Each container range gets a complete composition. No artwork is clipped. */
+.l4c-market {
+  container-type: inline-size;
+  text-align: center;
+  color: #2f2125;
+}
+.l4c-market > div {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 480/96;
+  padding: 0 22% 6%;
+  text-shadow: 0 2px #fff5d87a;
+}
+.l4c-market > div:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--l4c-panel-radius);
+  background: #ffda91 url('./assets/market-wide.png') center/100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.l4c-market > div > h1 {
+  margin: 0;
+  font: 400 clamp(42px, 6.6cqi, 88px)/0.93 var(--l4c-display);
+  letter-spacing: -0.008em;
+  color: inherit;
+}
+.l4c-market > div > p {
+  margin: 6px 0 0;
+  font: 650 clamp(14px, 1.5cqi, 18px)/1.4 var(--l4c-body);
+  color: inherit;
+}
+@container (width < 860px) {
+  .l4c-market > div {
+    aspect-ratio: 320/104;
+    padding: 0 21% 10%;
+  }
+  .l4c-market > div:before {
+    background-image: url('./assets/market-medium.png');
+  }
+  .l4c-market > div > h1 {
+    font-size: 8.2cqi;
+  }
+}
+@container (width < 560px) {
+  .l4c-market > div {
+    aspect-ratio: 180/128;
+    padding: 0 2% 42%;
+  }
+  .l4c-market > div:before {
+    background-image: url('./assets/market-compact.png');
+  }
+  .l4c-market > div > h1 {
+    font-size: clamp(32px, 13cqi, 64px);
+  }
+  .l4c-market > div > p {
+    font-size: clamp(12px, 3.65cqi, 16px);
+    margin-top: 3px;
+  }
+}
+
+.l4c-campfire {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  background: var(--l4c-accent);
+}

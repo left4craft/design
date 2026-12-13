@@ -1,0 +1,124 @@
+.artboard {
+  max-width: 1048px;
+  width: 92%;
+  margin: auto;
+  padding: 46px 0 0;
+  font-family: var(--l4c-body);
+  color: var(--l4c-text);
+}
+.artboard .art-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--l4c-accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+}
+.site .artboard h1 {
+  font: 400 clamp(48px, 7vw, 84px)/1 var(--l4c-display);
+  letter-spacing: 0;
+  margin: 12px 0 8px;
+}
+.artboard p {
+  color: var(--l4c-muted);
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+.artboard .marks {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.artboard .l4c-panel {
+  padding: 20px;
+}
+.artboard img {
+  image-rendering: pixelated;
+  display: block;
+  max-width: 100%;
+}
+.artboard .art-stage {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 20px;
+  padding: 8px 0 20px;
+}
+.artboard .art-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.artboard a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 750;
+  font-size: 16px;
+}
+.artboard a svg {
+  color: var(--l4c-accent);
+}
+.artboard a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.artboard small {
+  font-weight: 600;
+  color: var(--l4c-muted);
+  font-size: 13px;
+}
+.artboard .listing,
+.artboard .scene-art {
+  margin: 16px 0;
+}
+.artboard :is(.listing, .scene-art) img {
+  margin: 4px auto 20px;
+}
+.artboard .modes-art .l4c-panel {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.artboard h2 {
+  margin: 42px 0 8px;
+}
+@media (max-width: 920px) {
+  .artboard .marks {
+    gap: 10px;
+  }
+  .artboard .art-stage {
+    gap: 10px;
+  }
+  .artboard .marks .l4c-panel {
+    padding: 14px;
+  }
+  .artboard .modes-art .l4c-panel {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+@media (max-width: 760px) {
+  .artboard .marks {
+    grid-template-columns: 1fr;
+  }
+  .artboard .modes-art .l4c-panel {
+    flex-direction: row;
+    gap: 24px;
+    text-align: left;
+  }
+  .artboard .art-stage {
+    gap: 24px;
+  }
+  .artboard .art-caption {
+    margin-top: 4px;
+  }
+  .artboard .listing {
+    padding: 10px;
+  }
+}

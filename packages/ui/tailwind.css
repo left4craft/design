@@ -1,0 +1,16 @@
+@import './styles.css';
+
+@theme inline {
+  --color-brand: var(--l4c-primary);
+  --color-on-brand: var(--l4c-on-primary);
+  --color-forest: var(--l4c-background);
+  --color-panel: var(--l4c-panel);
+  --color-parchment: var(--l4c-text);
+  --color-muted: var(--l4c-muted);
+  --color-ember: var(--l4c-accent);
+  --font-sans: var(--l4c-body);
+  --font-display: var(--l4c-display);
+  --radius-control: var(--l4c-control-radius);
+  --radius-panel: var(--l4c-panel-radius);
+  --shadow-raised: var(--l4c-raised);
+}

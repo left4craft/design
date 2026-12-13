@@ -1,0 +1,26 @@
+{
+  "name": "left4craft-design",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "art": "node packages/ui/art/draw.mjs",
+    "ui": "pnpm --filter @left4craft/ui build",
+    "dev": "pnpm ui && pnpm --filter @left4craft/concepts dev",
+    "build": "pnpm ui && pnpm --filter @left4craft/concepts build",
+    "storybook": "pnpm ui && storybook dev --no-open -p 6006",
+    "build:storybook": "pnpm ui && tsc --noEmit && storybook build --quiet",
+    "test": "pnpm ui && node --test packages/ui/tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@left4craft/ui": "workspace:*",
+    "@storybook/react-vite": "^10.4.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "storybook": "^10.4.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}
