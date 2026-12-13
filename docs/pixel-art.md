@@ -9,8 +9,8 @@ Ember Pixel should feel like coming back to a small lakeside server at sunset. S
 | Use | Native pixels | Composition |
 | --- | --- | --- |
 | Mode sprite | 16 × 16 transparent | Center one pine, gem or mushroom. Leave a clear column at each side. Match visual weight at 4×. |
-| Browser icon | 16 × 16 transparent | Redraw the flame alone. Logs can merge into one dark shape. |
-| Server icon | 64 × 64 opaque | One bold subject inside a spruce frame. Keep corners dark and inspect at 32 and 64 pixels. |
+| Browser icon | 16 × 16 transparent | Recompose the main silhouette. Combine small details into one or two clusters. Leave transparent corners. |
+| Server icon | 64 × 64 opaque | One bold subject inside a stepped spruce frame. Keep key details inside the central 52px. Inspect at 32 and 64 pixels. |
 | Listing banner | 468 × 60 opaque | Anchor a fire left and cabin right. Keep the central half quiet for the name and address. |
 | Wide market | 480 × 96 | Stall centers at x = 65 and 415. Keep the center 50% clear through the top 55% of the image. |
 | Medium market | 320 × 104 | Stall centers at x = 44 and 276. Bring trees toward the edges. |
@@ -19,7 +19,25 @@ Ember Pixel should feel like coming back to a small lakeside server at sunset. S
 
 The store uses container widths of 860px and 560px to switch compositions. Test one pixel either side of each breakpoint. Use the complete image at its natural ratio. A central crop would lose the stalls.
 
-![Three compositions and original marks](../concepts/previews/pixel/assets.png)
+[Compare the three market compositions](../concepts/previews/pixel/assets.png)
+
+## Draw a matched pair
+
+The [six example pairs](../packages/ui/art/marks.mjs) show how the central idea can survive a reduction from a server listing to a tiny browser tab. Draw both sizes independently. Start with the 16px sketch and add detail at 64px.
+
+| Pair | Preserve at 16px | Add at 64px |
+| --- | --- | --- |
+| Campfire | Pale flame core, orange edge and charred logs | Split logs and loose sparks |
+| L4 grove | Block letters and a bright green treeline | Three tiered spruces below the letters and a gold star |
+| Sunset | Cream sun framed by dark pines | Layered mountain silhouettes and a golden reflection |
+| Lantern | Handle loop, pale glass and brass ribs | Stepped copper cap, base and a few glints |
+| Lodge | Pitched roof and warm windows | Chimney, entry steps and forest |
+| Sky island | A pine on diamond-shaped turf | Hanging roots, clay strata and tiny flowers |
+
+**L4 legibility** — reserve the upper half for the letters. Keep the crossbar of the 4 clear. Arrange three crowns in the lower half at different heights, with the tallest between the letters. Separate dark pine shadows from the background with a lit lime edge on the left. At 16px the foliage can merge into one strip, as long as the letters stay distinct.
+
+Check each pair side by side in **Ember Pixel → Assets**. The large images show grid decisions. The smaller row shows the native 64px and 16px sizes at 100% browser zoom. Check the tab against dark and light browser chrome before adopting a pair.
+
 
 ## Palette and lighting
 
@@ -40,6 +58,19 @@ Pick one material row, one ink and a highlight for a sprite. Aim for 6–12 opaq
 - **Depth** — layer pink ridges behind violet hills, then dark spruce silhouettes and a dark ground plane. Break up water with short horizontal strokes under the sun. Let scenery fall away under live text.
 - **UI** — keep arrows, focus rings, labels and surrounding glints outside the sprite. Use Lucide for controls. Decorative illustrations can be hidden from assistive technology when adjacent text names the subject. Supply alt text when artwork carries information.
 
+## Motion in landscapes
+
+The [Campfire component](../packages/ui/src/Campfire.tsx) draws the whole scene on resize. During playback it restores a cached strip near the horizon and paints only small changes. Keep the headline, silhouettes, shore and overall brightness steady. The poster frame should work on its own.
+
+| Element | Motion |
+| --- | --- |
+| Fire | Hold the logs in place. Vary flame tips by one or two grid pixels at 8 frames per second. Keep the cream core connected. |
+| Embers | Give each spark a different start time. Rise for two to four seconds, drift to the right and fade out before the next spark. |
+| Water | Move thin horizontal glints by up to two pixels. Use warmer, brighter strokes directly under the sun. Clip changes to open water so the banks remain still. |
+| Chimney | Let small translucent puffs rise over six seconds in the same breeze as the sparks. |
+
+Use animated landscapes sparingly. A still image keeps small icons, server listings and product choices easy to compare. Use `<Campfire animated={false} />` for a static render. The component honors changes to `prefers-reduced-motion` and pauses when the scene scrolls out of view or the document is hidden. Test those transitions, then inspect at least one loop on narrow and wide screens.
+
 ## Briefs for new artwork
 
 Start with the nearest small reference from [the PNG set](../packages/ui/assets). Attach it at native resolution and a nearest-neighbor enlargement if your drawing tool accepts references. State the new subject, viewing angle and intended size. Keep the same brief across alternatives and vary only the subject or silhouette. Use original shapes, without game textures, skins or logos from other games.
@@ -47,6 +78,10 @@ Start with the nearest small reference from [the PNG set](../packages/ui/assets)
 ### Example for an inventory item
 
 > Draw a single brass compass for the Left4Craft player guide. Use a 16 × 16 logical pixel grid with a transparent background. Center a round stepped silhouette, one-pixel dark plum outline, ivory face and a red needle pointing northeast. Leave one clear column on each side. Light from the upper left with flat timber and fire palette clusters. Use a maximum of twelve opaque colors. Match the visual weight of the Creative gem. Omit letters, numbers, background, glow, shadow and decorative particles.
+
+### Example for a paired icon
+
+> Design an original pixel-art wayfinding sign for Left4Craft. At 16 × 16 draw one amber arrow on a dark spruce post with a pale top edge and transparent corners. Keep the arrow clear at native size. Recompose at 64 × 64 with a stepped forest-green frame, warm side light, a pair of tiny firs at the base and a single gold glint. Keep the sign in front, with a clear gap between its silhouette and the trees. Use flat color, square cells and crisp stair steps. Omit lettering, soft shadows and texture noise.
 
 ### Example for a scene
 
@@ -56,8 +91,8 @@ For the small version, specify a fresh 180 × 128 composition. Move each subject
 
 ## From sketch to export
 
-1. Add a 16-row sprite to `icons` in [draw.mjs](../packages/ui/art/draw.mjs). Each character selects a palette entry and a dot leaves a clear pixel. A row such as `.....kllggk.....` has 16 cells. For a scene, reuse `valley`, `pine`, `lantern` and the seeded drawing helpers. The responsive [homepage renderer](../packages/ui/src/Campfire.tsx) uses the same approach.
-2. Add its native dimensions in [system.test.mjs](../packages/ui/tests/system.test.mjs). Run `pnpm art`, then `pnpm test`. Commit both the source and PNG. Running the exporter overwrites generated PNGs.
+1. Add a 16-row sprite to `icons` in [draw.mjs](../packages/ui/art/draw.mjs). Each character selects a palette entry and a dot leaves a clear pixel. A row such as `.....kmlggk.....` has 16 cells. For a scene, reuse `valley`, `pine`, `lantern` and the seeded drawing helpers. The responsive [homepage renderer](../packages/ui/src/Campfire.tsx) uses the same approach.
+2. Register new icon pairs in [art.test.mjs](../packages/ui/tests/art.test.mjs) or add single assets to [system.test.mjs](../packages/ui/tests/system.test.mjs). Run `pnpm art`, then `pnpm test`. Commit both the source and PNG. Running the exporter overwrites generated PNGs.
 3. Display sprites at 1×, 2× or 4× with `image-rendering: pixelated`. Keep the PNG at native size. Use nearest-neighbor for review enlargements. Never save an enlarged screenshot as the master.
 4. Inspect the silhouette on both forest surfaces, compare neighboring sprites at equal scale and check alpha against a light background. Review scene edges, heading contrast and mobile wrapping in Storybook. Test the listing at 468 × 60 and the favicon at 16 × 16.
 5. Add the approved asset to the [Assets view](../concepts/src/Assets.tsx). Keep web text live. Server listings that require a single flat file are the exception. Verify the server address before distribution.

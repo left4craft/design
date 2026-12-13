@@ -3,6 +3,15 @@ import { Panel } from '@left4craft/ui'
 import flame from '@left4craft/ui/assets/server-icon.png'
 import mark from '@left4craft/ui/assets/monogram.png'
 import favicon from '@left4craft/ui/assets/favicon.png'
+import groveTab from '@left4craft/ui/assets/favicon-monogram.png'
+import sunset from '@left4craft/ui/assets/sunset.png'
+import sunsetTab from '@left4craft/ui/assets/favicon-sunset.png'
+import lantern from '@left4craft/ui/assets/lantern.png'
+import lanternTab from '@left4craft/ui/assets/favicon-lantern.png'
+import lodge from '@left4craft/ui/assets/lodge.png'
+import lodgeTab from '@left4craft/ui/assets/favicon-lodge.png'
+import islet from '@left4craft/ui/assets/islet.png'
+import isletTab from '@left4craft/ui/assets/favicon-islet.png'
 import banner from '@left4craft/ui/assets/server-banner.png'
 import pine from '@left4craft/ui/assets/survival.png'
 import gem from '@left4craft/ui/assets/creative.png'
@@ -13,9 +22,12 @@ import compact from '@left4craft/ui/assets/market-compact.png'
 import './assets.css'
 
 const marks = [
-  ['Campfire', 'server-icon', flame, 64],
-  ['L4 monogram', 'monogram', mark, 64],
-  ['Favicon', 'favicon', favicon, 16],
+  ['Campfire', 'server-icon', flame, favicon],
+  ['L4 grove', 'monogram', mark, groveTab],
+  ['Sunset', 'sunset', sunset, sunsetTab],
+  ['Lantern', 'lantern', lantern, lanternTab],
+  ['Lodge', 'lodge', lodge, lodgeTab],
+  ['Sky island', 'islet', islet, isletTab],
 ] as const
 const modes = [
   ['Survival', 'survival', pine],
@@ -35,7 +47,7 @@ function Save({ src, file, label }: { src: string; file: string; label: string }
     </a>
   )
 }
-export function Assets() {
+export function Assets({ selected, onSelect }: { selected: string; onSelect: (src: string) => void }) {
   return (
     <main className="artboard">
       <div className="art-kicker">
@@ -43,20 +55,48 @@ export function Assets() {
       </div>
       <h1>Pixel art collection</h1>
       <p>
-        Two server icon proposals and a matching set of graphics. Select a label to download the original PNG.
+        Six pairs of server icons and favicons. Compare the enlarged art with the originals below, then select
+        a label to download the PNG.
       </p>
-      <div className="marks">
-        {marks.map(([name, file, src, size]) => (
+      <div className="marks icon-pairs">
+        {marks.map(([name, file, src, tab]) => (
           <Panel key={file}>
-            <div className="art-stage">
-              <img src={src} alt={name} width={128} />
-              <img src={src} alt="" width={size} />
+            <div className="art-choice">
+              <h3>{name}</h3>
+              <button
+                type="button"
+                aria-pressed={selected === tab}
+                aria-label={'Try ' + name + ' favicon'}
+                onClick={() => onSelect(tab)}
+              >
+                {selected === tab ? 'In this tab' : 'Try in tab'}
+              </button>
             </div>
-            <div className="art-caption">
-              <Save {...{ file, src }} label={name} />
-              <small>
-                {size} × {size}
-              </small>
+            <div className="art-stage">
+              <div className="enlarged">
+                <img src={src} alt={name + ' server icon'} width={128} />
+              </div>
+              <div className="enlarged">
+                <img src={tab} alt={name + ' favicon'} width={80} />
+              </div>
+              <div className="native">
+                <img src={src} alt="" width={64} />
+              </div>
+              <div className="native">
+                <img src={tab} alt="" width={16} />
+              </div>
+              <div>
+                <Save {...{ file, src }} label="Server icon" />
+                <small>64 × 64</small>
+              </div>
+              <div>
+                <Save
+                  file={file === 'server-icon' ? 'favicon' : 'favicon-' + file}
+                  src={tab}
+                  label="Favicon"
+                />
+                <small>16 × 16</small>
+              </div>
             </div>
           </Panel>
         ))}

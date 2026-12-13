@@ -574,6 +574,10 @@ function Samples({ n, join }: { n: number } & Join) {
   )
 }
 function App() {
+  const [selectedIcon, setIcon] = useState(favicon)
+  useEffect(() => {
+    tabIcon.href = selectedIcon
+  }, [selectedIcon])
   const [n, setN] = useState(
     directions === studies && !directions.some((d) => d.id === params.get('theme'))
       ? 2
@@ -624,6 +628,7 @@ function App() {
   const dir = directions[n].id
   const join = () => modal.current?.showModal()
   function changeSet(set: string) {
+    if (set === 'migration') return location.assign('./migration.html')
     location.assign('?set=' + set + '&view=' + (view === 'kit' ? 'kit' : 'page'))
   }
   return (
@@ -637,6 +642,7 @@ function App() {
               value={currentSet.id}
               onChange={(e) => changeSet(e.target.value)}
             >
+              <option value="migration">Migration</option>
               {sets.map((group) => (
                 <option key={group.id} value={group.id}>
                   {group.name}
@@ -715,7 +721,7 @@ function App() {
         }
       >
         {view === 'assets' ? (
-          <Assets />
+          <Assets selected={selectedIcon} onSelect={setIcon} />
         ) : view === 'kit' ? (
           <Samples n={n} join={join} />
         ) : (

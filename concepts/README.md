@@ -4,7 +4,9 @@ Open `dist/index.html` for the self-contained preview. To recreate it, run `pnpm
 
 **Ember Pixel** opens by default. It combines Ember’s softly rounded UI with Jersey 10 for the main title on each page. Plus Jakarta Sans covers section headings, controls and body text. See the [component library](../README.md) and [art guide](../docs/pixel-art.md).
 
-The **Assets** tab shows the [ten proposed PNGs](previews/pixel/assets.png) at review sizes. Click a label to download the native file.
+The **Assets** tab shows the [19 proposed PNGs](previews/pixel/assets.png) at review sizes. Click a label to download the native file. Use **Try in tab** to audition any of the [six favicon designs](previews/pixel/icons.png).
+
+Choose **Migration** in the first menu or open `dist/migration.html`. The [migration map](../docs/migration.md) links the rest of the website, wiki and status previews to their shared components.
 
 ## Screens
 

@@ -1,3 +1,6 @@
+@import './patterns.css';
+@import './commerce.css';
+@import './status.css';
 @import '@fontsource-variable/plus-jakarta-sans/index.css';
 @import '@fontsource/jersey-10/latin-400.css';
 @import './tokens.css';

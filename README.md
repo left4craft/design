@@ -2,7 +2,7 @@
 
 A React 19 and TypeScript component library, Tailwind CSS 4 theme, Storybook, and working page examples. The package is private while the design is being refined. The website, status app and wiki remain separate.
 
-[Homepage](concepts/previews/pixel/home.jpg) · [Components](concepts/previews/pixel/components.jpg) · [Store](concepts/previews/pixel/store.jpg) · [Bans](concepts/previews/pixel/bans.jpg) · [Wiki](concepts/previews/pixel/wiki.jpg) · [Assets](concepts/previews/pixel/assets.png) · [Pixel art guide](docs/pixel-art.md)
+[Migration map](docs/migration.md) · [Homepage](concepts/previews/pixel/home.jpg) · [Components](concepts/previews/pixel/components.jpg) · [Store](concepts/previews/pixel/store.jpg) · [Bans](concepts/previews/pixel/bans.jpg) · [Wiki](concepts/previews/pixel/wiki.jpg) · [Assets](concepts/previews/pixel/assets.png) · [Pixel art guide](docs/pixel-art.md)
 
 ## Run locally
 
@@ -14,7 +14,7 @@ pnpm build
 pnpm test
 ```
 
-Open `concepts/dist/index.html` directly for the offline explorer. Choose **Ember Pixel → Assets** to compare artwork or download native PNGs. The [explorer notes](concepts/README.md) cover sample data, mobile previews and previous concepts.
+Open `concepts/dist/index.html` directly for the offline explorer. Select **Migration** in the first dropdown or open `concepts/dist/migration.html` to try the website, wiki and status examples. Choose **Ember Pixel → Assets** to compare artwork, try each favicon in the current tab or download native PNGs. The [explorer notes](concepts/README.md) cover sample data, mobile previews and previous concepts.
 
 | Command | Purpose |
 | --- | --- |
@@ -22,7 +22,7 @@ Open `concepts/dist/index.html` directly for the offline explorer. Choose **Embe
 | `pnpm storybook` | Start the component workbench on port 6006 |
 | `pnpm --filter @left4craft/ui dev` | Rebuild TypeScript while editing library components in a second terminal |
 | `pnpm build:storybook` | Type-check and build the workbench into `storybook-static/` |
-| `pnpm art` | Regenerate the ten native PNGs from their pixel masters |
+| `pnpm art` | Regenerate the 19 native PNGs from their pixel masters |
 | `pnpm test` | Check component markup, palette contrast, artwork dimensions, alpha and reproducibility |
 
 ## Use in a workspace app
@@ -70,8 +70,18 @@ export function StartPlaying() {
 
 ## Library boundaries
 
-[React exports](packages/ui/src/index.tsx) cover `Button`, `ButtonLink`, `Panel`, `Badge`, `SearchField`, `ServerAddress`, `ModeSprite`, `GameModeCard`, `Campfire` and `StoreBanner`. Use a button for actions, an anchor for navigation and an explicit label for search. `ServerAddress` defaults to `mc.left4craft.org` and selects the address for manual copying when clipboard access fails.
+The [React entry point](packages/ui/src/index.ts) exposes 49 components. Read the [migration map](docs/migration.md) for route coverage, data contracts, and examples.
 
-[Storybook](stories) shows the controls alone and in combinations. The [page explorer](concepts/src) owns routing, demo data, the comparison controls and page-specific patterns such as the moderation table. Add a story and exercise a real page when promoting a pattern into the library.
+| Module | Contents |
+| --- | --- |
+| [Core](packages/ui/src/core.tsx) | Buttons, panels, badges, address copying, mode cards and scenes |
+| [Patterns](packages/ui/src/patterns.tsx) | Navigation, forms, dialog, tables, pagination, guide navigation, commands and article styles |
+| [Commerce](packages/ui/src/commerce.tsx) | Sign-in, account actions, products, cart, recipient verification and voting links |
+| [Records](packages/ui/src/records.tsx) | Moderation, purchase history, elapsed time and gallery controls |
+| [Status](packages/ui/src/status.tsx) | Availability, metrics, refresh, status labels and events |
 
-[Asset proposals](concepts/previews/pixel/marks.png) include a campfire server icon and an L4 alternative. The flame echoes the home scene and survives at favicon size. The monogram preserves more of the existing logo at a glance. The website preview still uses the current Left4Craft logo. Import files from `@left4craft/ui/assets/server-icon.png` or the other paths under [assets](packages/ui/assets).
+Wrap new screens in `<div className="l4c-theme">` for the shared page styles. Add `data-theme="light"` on that element to try the secondary color scheme. The [migration demo](concepts/src/migration) and [Storybook examples](stories) use the same package. The original explorer retains its comparison controls and earlier prototypes.
+
+[Six icon pairs](concepts/previews/pixel/icons.png) include the campfire, L4 grove, sunset, lantern, lodge and sky island. Both sizes are drawn separately. The explorer uses the original website logo and lets you preview different browser icons until reload. Use `@left4craft/ui/assets/server-icon.png` or any other path under [assets](packages/ui/assets).
+
+The lakeside scene animates at eight frames per second when visible. It honors reduced motion. Use `<Campfire animated={false} />` for still scenes. See the [art guide](docs/pixel-art.md) for native dimensions, color ramps, timing and export instructions.

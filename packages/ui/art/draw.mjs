@@ -1,4 +1,5 @@
 // Original pixel masters. Positions are in native pixels. Run pnpm art to export.
+import { badges } from './marks.mjs'
 import { PNG } from 'pngjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 
@@ -98,18 +99,18 @@ const icons = {
   survival: [
     '.......kk.......',
     '......kmlk......',
-    '......klgk......',
-    '.....kllggk.....',
-    '....kmlglgjk....',
-    '...kllgggjjtk...',
-    '....kkglgjkk....',
-    '....kllgggjk....',
-    '...kmlglggjjk...',
-    '..kllggjggjtjk..',
-    '.klgjjggjjjjttk.',
-    '..kktjjtjtttkk..',
-    '....kkwuvkkk....',
-    '......kuvk......',
+    '.....kmlggk.....',
+    '....kllggjjk....',
+    '...klggjjjttk...',
+    '.....klgjtk.....',
+    '....kmlggjjk....',
+    '...kllggjjttk...',
+    '..klggjjjttttk..',
+    '....kllggjjk....',
+    '...kmlgggjjtk...',
+    '..kllggjjjtttk..',
+    '.klggjjtjjttttk.',
+    '..kkkkwuvkkkkk..',
     '.....kwuwvk.....',
     '......kkkk......',
   ],
@@ -118,11 +119,11 @@ const icons = {
     '................',
     '....kkkkkkkk....',
     '...khzzhhzxxk...',
-    '..khzzhzzxxcck..',
-    '.khxxzzzzxcccpk.',
-    '.kzzhxxxxcccppk.',
-    '..kxzxxccxcppk..',
-    '...kxzxcccpxk...',
+    '..khzhzzzzxxck..',
+    '.kzhhhxxxxxccck.',
+    '.kxhzhxxccxxxck.',
+    '..kxczxxccxcik..',
+    '...kpzxcccpxk...',
     '....kxxccppk....',
     '.....kxccpk.....',
     '......kxpk......',
@@ -141,11 +142,11 @@ const icons = {
     '.kseeeehhheerrk.',
     '.keeerrhherrvvk.',
     '.krrrvvvvvvvvbk.',
-    '..kkbaahyuwbkk..',
+    '..kkbuaaaowbkk..',
     '....khyhyawk....',
     '....khbyybwk....',
     '....khbyybwk....',
-    '....kyaaaauk....',
+    '....kyaaauuk....',
     '.....kkkkkk.....',
     '................',
   ],
@@ -194,60 +195,7 @@ function pine(x, base, height, shadow, face = shadow) {
     }
   }
 }
-for (const mark of ['server-icon', 'monogram']) {
-  start(64, 64)
-  box(0, 0, 64, 64, 'k')
-  for (const [inset, color] of [
-    [2, 't'],
-    [4, 'd'],
-  ]) {
-    box(inset, inset + 4, 64 - inset * 2, 56 - inset * 2, color)
-    box(inset + 4, inset, 56 - inset * 2, 64 - inset * 2, color)
-    box(inset + 2, inset + 2, 60 - inset * 2, 60 - inset * 2, color)
-  }
-  box(8, 2, 48, 1, 'j')
-  for (const x of [11, 52]) {
-    pine(x, 51, 31, 't', 'j')
-    pine(x < 32 ? 8 : 56, 54, 21, 'k', 'f')
-  }
-  spark(18, 15)
-  spark(44, 11, 'h')
-  box(50, 18, 2, 2, 'a')
-  box(13, 22, 2, 2, 'u')
-  if (mark === 'server-icon') {
-    sprite(fire, 4, 4, 3)
-    box(21, 19, 3, 4, 'o')
-    box(24, 14, 2, 2, 'y')
-    box(36, 9, 2, 3, 's')
-  } else {
-    const letters = [
-      'hh....hh..hh',
-      'hh....hh..hh',
-      'hh....hh..hh',
-      'hh....hhhhhh',
-      'hh........hh',
-      'hh........hh',
-      'hhhhh.....hh',
-    ]
-    for (const [y, c] of [
-      [21, 'k'],
-      [18, 'j'],
-      [15, 'h'],
-    ])
-      sprite(
-        letters.map((line) => line.replaceAll('h', c)),
-        14,
-        y,
-        3,
-      )
-    sprite(['..l..', '..l..', '..m..', '..y..', '..o..', '..o..'], 30, 43, 2)
-    for (let i = 0; i < 3; i++) {
-      box(16 + i * 4, 43 + i * 3, 6, 3, 'l')
-      box(42 - i * 4, 43 + i * 3, 6, 3, 'g')
-    }
-  }
-  save(mark)
-}
+badges({ start, box, sprite, spark, save })
 
 // The middle of the sky stays clear for live interface text.
 function valley(w, h, phone = false) {
@@ -373,12 +321,26 @@ function stall(cx, base, green) {
   }
   box(x + 3, base - 15, 56, 3, 'b')
   box(x + 3, base - 15, 56, 1, 'o')
-  for (let i = 0; i < 6; i++) {
-    const px = cx - 14 + i * 5,
-      py = base - 19 - random(3)
-    box(px, py, 5, 5, green ? 'j' : 'r')
-    box(px, py, 4, 3, green ? 'l' : 's')
-    box(px + 1, py - 2, 2, 2, 't')
+  // Two tiers of fruit fit between the lanterns.
+  for (let i = 0; i < 7; i++) {
+    const px = cx - 12 + (i < 3 ? 3 + i * 6 : (i - 3) * 6)
+    const py = base - (i < 3 ? 24 : 20) - random(2)
+    const bright = green ? 'l' : 's'
+    const shade = green ? 'j' : 'r'
+    box(px + 1, py - 1, 4, 6, 'b')
+    box(px - 1, py + 1, 8, 4, 'b')
+    box(px, py + 1, 6, 3, shade)
+    box(px + 1, py, 4, 5, shade)
+    box(px + 1, py, 3, 3, bright)
+    box(px + 1, py + 1, 1, 1, green ? 'm' : 'y')
+    box(px + 3, py - 2, 2, 2, 't')
+  }
+  box(cx - 15, base - 16, 30, 1, 'u')
+  for (const dx of [-25, -8, 6, 23]) {
+    box(cx + dx, base - 12, 2, 11, 'v')
+    box(cx + dx, base - 12, 1, 10, 'o')
+    box(cx + dx, base - 11, 1, 1, 'w')
+    box(cx + dx, base - 4, 1, 1, 'w')
   }
   chest(green ? x - 4 : x + 46, base - 12)
   for (const dx of green ? [31, 36] : [-31, -36]) {
