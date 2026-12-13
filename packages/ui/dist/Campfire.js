@@ -10,9 +10,19 @@ function landscape(canvas) {
     let seed = 438;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const int = (n) => Math.floor(n * random());
+    const water = h - 37;
+    let covered;
     function rect(x, y, a, b, color) {
+        const left = Math.round(x), top = Math.round(y);
+        const width = Math.round(a), height = Math.round(b);
         ctx.fillStyle = color;
-        ctx.fillRect(Math.round(x), Math.round(y), Math.round(a), Math.round(b));
+        ctx.fillRect(left, top, width, height);
+        if (!covered || top + height <= water || left >= w || left + width <= 0)
+            return;
+        for (let row = Math.max(water, top); row < Math.min(h, top + height); row++) {
+            const offset = (row - water) * w;
+            covered.fill(1, offset + Math.max(0, left), offset + Math.min(w, left + width));
+        }
     }
     function disc(x, y, r, color) {
         for (let i = -r; i <= r; i++) {
@@ -20,7 +30,6 @@ function landscape(canvas) {
             rect(x - radius, y + i, radius * 2 + 1, 1, color);
         }
     }
-    const water = h - 37;
     const edge = Math.min(1, w / 350);
     const sx = Math.round((w > 180 && w < 280 ? 0.8 : 0.77) * w);
     const sy = water - 26 - Math.round(20 * Math.max(0, Math.min(1, (w - 180) / 130)));
@@ -87,10 +96,11 @@ function landscape(canvas) {
             last = ridge;
         }
     });
-    // Pixel reflections and ripples.
-    const reflected = ctx.getImageData(0, water - 37, w, 37);
+    // Mirror the ridge directly. Privacy settings can replace canvas readbacks with noise.
+    ctx.setTransform(1, 0, 0, -1, 0, 2 * water);
+    ctx.drawImage(canvas, 0, water - 37, w, 37, 0, water - 37, w, 37);
+    ctx.resetTransform();
     for (let y = 0; y < 37; y++) {
-        ctx.putImageData(reflected, 0, water + 2 * y - 36, 0, 36 - y, w, 1);
         rect(0, water + y, w, 1, y < 10 ? '#dc757166' : '#462f5699');
         const glow = 14 + int(y + 12);
         rect(sx - glow, water + y, glow * 2, 1, '#f9a050');
@@ -98,7 +108,8 @@ function landscape(canvas) {
         for (let j = 0; j < w / 27; j++)
             rect(int(w), water + y, 1 + int(9), 1, random() > 0.5 ? '#ffae7799' : '#39295599');
     }
-    const lake = ctx.getImageData(0, water, w, 37);
+    // Mark the water covered by the foreground so glints stay on the lake.
+    covered = new Uint8Array(w * 37);
     function pine(x, base, size, shade, light) {
         const width = Math.max(1, Math.round(size / 25));
         rect(x - width / 2, base - size, width, size, shade);
@@ -196,17 +207,17 @@ function landscape(canvas) {
         if (int(9) === 1)
             rect(i, y - int(5), 1, 6, dark);
     }
-    // Cache just the lower strip of the finished scene. Compare it with the
-    // uncovered lake once, so moving glints cannot cross a bank, tree or cabin.
+    // Cache only the part of the scene that moves.
     const stripY = water - 43;
-    const still = ctx.getImageData(0, stripY, w, h - stripY);
-    const bare = new Uint32Array(lake.data.buffer);
-    const painted = new Uint32Array(still.data.buffer, (water - stripY) * w * 4);
+    const still = document.createElement('canvas');
+    still.width = w;
+    still.height = h - stripY;
+    still.getContext('2d', { alpha: false }).drawImage(canvas, 0, -stripY);
     const glints = [];
     for (let y = 1; y < 30; y++) {
         for (let x = 0; x < w; x++) {
             const i = y * w + x;
-            if (painted[i] !== bare[i])
+            if (covered[i])
                 continue;
             const warm = Math.abs(x - sx) < 24;
             if (int(warm ? 16 : 65))
@@ -214,15 +225,12 @@ function landscape(canvas) {
             const width = 5 + int(11);
             if (x + width >= w)
                 continue;
-            let clear = true;
-            for (let j = 1; j < width; j++) {
-                if (painted[i + j] !== bare[i + j])
-                    clear = false;
-            }
-            if (clear)
-                glints.push({ x, y, width, warm, phase: random() * Math.PI * 2 });
+            if (covered.subarray(i, i + width).includes(1))
+                continue;
+            glints.push({ x, y, width, warm, phase: random() * Math.PI * 2 });
         }
     }
+    covered = undefined;
     // From the left ember to the right. Each tongue of flame breathes out
     // of phase with its neighbours and keeps a steady, warm core.
     const heights = [3, 8, 6, 5, 7, 10, 13, 15, 12, 8, 6, 5, 8, 6, 3];
@@ -232,7 +240,7 @@ function landscape(canvas) {
         duration: 2.2 + random() * 1.7,
     }));
     return (time) => {
-        ctx.putImageData(still, 0, stripY);
+        ctx.drawImage(still, 0, stripY);
         for (const { x, y, warm, width, phase } of glints) {
             const wave = Math.sin(time * 1.65 + phase);
             const length = Math.max(1, Math.round((width - 4) * (0.7 + 0.3 * wave)));
