@@ -39,12 +39,14 @@ function random(n) {
   seed = (seed * 16807) % 2147483647
   return Math.floor((seed / 2147483647) * n)
 }
-function save(file) {
-  const path = new URL('../assets/' + file + '.png', import.meta.url)
-  const png = PNG.sync.write(canvas)
+function exportAsset(file, bytes) {
+  const path = new URL('../assets/' + file, import.meta.url)
   if (process.argv.includes('--check')) {
-    if (!readFileSync(path).equals(png)) throw Error(file + ' differs from its master. Run pnpm art.')
-  } else writeFileSync(path, png)
+    if (!readFileSync(path).equals(bytes)) throw Error(file + ' differs from its master. Run pnpm art.')
+  } else writeFileSync(path, bytes)
+}
+function save(file) {
+  exportAsset(file + '.png', PNG.sync.write(canvas))
 }
 function box(x, y, w, h, key) {
   if (!colors.has(key)) {
@@ -156,30 +158,56 @@ for (const [name, rows] of Object.entries(icons)) {
   sprite(rows, 0, 0)
   save(name)
 }
-start(16, 16)
-sprite(
-  [
-    '.......e........',
-    '.......ee.......',
-    '......eoe.......',
-    '......eooe......',
-    '.....eoyoe..e...',
-    '....eoyyooeee...',
-    '..eeooyhyoeoe...',
-    '..eooohhyoaooe..',
-    '..eoayhhhyaooe..',
-    '..eoayhhhyyooe..',
-    '...eoayhyyaoe...',
-    '..bbbeoooeebbb..',
-    '.buuwbbbbbbuwub.',
-    '.buwvuwuwwvwuub.',
-    '..bbwwvvvvvvbb..',
-    '....bbbbbbbb....',
-  ],
-  0,
-  0,
-)
-save('favicon')
+const favicon = [
+  '.......e........',
+  '.......ee.......',
+  '......eoe.......',
+  '......eooe......',
+  '.....eoyoe..e...',
+  '....eoyyooeee...',
+  '..eeooyhyoeoe...',
+  '..eooohhyoaooe..',
+  '..eoayhhhyaooe..',
+  '..eoayhhhyyooe..',
+  '...eoayhyyaoe...',
+  '..bbbeoooeebbb..',
+  '.buuwbbbbbbuwub.',
+  '.buwvuwuwwvwuub.',
+  '..bbwwvvvvvvbb..',
+  '....bbbbbbbb....',
+]
+
+// Keep the original tab drawing on 1× through 4× displays. ICO entries can
+// store full RGBA PNGs, so no color quantization or anti-aliasing is needed.
+const scales = [1, 2, 3, 4]
+const directory = Buffer.alloc(6 + 16 * scales.length)
+directory.writeUInt16LE(1, 2)
+directory.writeUInt16LE(scales.length, 4)
+let offset = directory.length
+const frames = scales.map((scale, index) => {
+  const size = 16 * scale
+  start(size, size)
+  sprite(favicon, 0, 0, scale)
+  if (scale === 1) save('favicon')
+  const bytes = PNG.sync.write(canvas)
+  const entry = 6 + index * 16
+  directory[entry] = directory[entry + 1] = size
+  directory.writeUInt16LE(1, entry + 4)
+  directory.writeUInt16LE(32, entry + 6)
+  directory.writeUInt32LE(bytes.length, entry + 8)
+  directory.writeUInt32LE(offset, entry + 12)
+  offset += bytes.length
+  return bytes
+})
+exportAsset('favicon.ico', Buffer.concat([directory, ...frames]))
+
+// The same fire that lights the server banner, with room for Discord's round crop.
+start(512, 512)
+sprite(fire, 56, 46, 21)
+sprite(['..o.', '....', '.sy.', '.o..'], 77, 67, 21)
+sprite(['.a.', 'aha', '.a.'], 308, 46, 21)
+box(413, 172, 21, 21, 'o')
+save('status-avatar')
 
 // Three stepped branch tiers with irregular tips.
 function pine(x, base, height, shadow, face = shadow) {

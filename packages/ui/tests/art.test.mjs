@@ -7,6 +7,38 @@ import { PNG } from 'pngjs'
 function read(name) {
   return PNG.sync.read(readFileSync(new URL('../assets/' + name + '.png', import.meta.url)))
 }
+test('the transparent status avatar keeps every ember inside a round Discord crop', () => {
+  const { data, width, height } = read('status-avatar')
+  assert.deepEqual([width, height], [512, 512])
+  let painted = 0
+  for (let i = 0; i < width * height; i++) {
+    const alpha = data[i * 4 + 3]
+    if (!alpha) continue
+    painted++
+    assert.equal(alpha, 255)
+    const x = (i % width) + 0.5 - width / 2
+    const y = Math.floor(i / width) + 0.5 - height / 2
+    assert.ok(Math.hypot(x, y) < width / 2 - 8)
+  }
+  assert.ok(painted > width * height / 3)
+})
+test('the status favicon contains exact integer scales of the campfire tab sprite', () => {
+  const ico = readFileSync(new URL('../assets/favicon.ico', import.meta.url))
+  const tab = read('favicon')
+  assert.deepEqual([...ico.subarray(0, 6)], [0, 0, 1, 0, 4, 0])
+  for (let scale = 1; scale <= 4; scale++) {
+    const entry = 6 + 16 * (scale - 1)
+    const size = scale * 16
+    const offset = ico.readUInt32LE(entry + 12)
+    const frame = PNG.sync.read(ico.subarray(offset, offset + ico.readUInt32LE(entry + 8)))
+    assert.deepEqual([ico[entry], ico[entry + 1], frame.width, frame.height], [size, size, size, size])
+    for (let y = 0; y < size; y++)
+      for (let x = 0; x < size; x++) {
+        const pixel = 16 * Math.floor(y / scale) + Math.floor(x / scale)
+        assert.equal(frame.data.readUInt32BE(4 * (size * y + x)), tab.data.readUInt32BE(4 * pixel))
+      }
+  }
+})
 for (const name of ['monogram', 'lantern', 'lodge', 'islet', 'sunset']) {
   test(name + ' has a framed server icon and a native, limited-palette favicon', () => {
     const icon = read(name)

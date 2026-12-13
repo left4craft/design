@@ -12,6 +12,12 @@ import {
   Pagination,
   Command,
   StatusHero,
+  statusLabels,
+  ThemeToggle,
+  ActivityList,
+  StatusWindow,
+  ServiceRow,
+  ServiceGroup,
   GuideNav,
 } from '@left4craft/ui'
 const render = (component, props) => renderToStaticMarkup(createElement(component, props))
@@ -45,7 +51,58 @@ test('monitor distinguishes network outage, partial outage and stale or missing 
   assert.equal(summarizeStatus([], 'ready').state, 'unknown')
   const stale = render(StatusHero, { mode: 'stale', readings })
   assert.match(stale, /Status unavailable/)
+  assert.match(stale, /data-scene="unknown"/)
   assert.doesNotMatch(stale, /22 online/)
+})
+test('headers follow the service state and preserve static and custom artwork options', () => {
+  for (const state of Object.keys(statusLabels)) {
+    const readings = [{ id: 'proxy', state }]
+    const header = render(StatusHero, { readings })
+    assert.match(header, new RegExp('data-scene="' + state + '"'))
+    assert.doesNotMatch(header, /<button/)
+    assert.match(render(StatusHero, { readings, animated: false }), /<canvas/)
+    assert.doesNotMatch(render(StatusHero, { readings, art: null }), /canvas/)
+  }
+})
+test('theme control names the destination and is safe inside a form', () => {
+  const dark = render(ThemeToggle, { theme: 'dark', onChange: () => {} })
+  assert.match(dark, /type="button"/)
+  assert.match(dark, /aria-label="Toggle color theme"/)
+  assert.match(dark, /Switch to light theme/)
+  assert.match(render(ThemeToggle, { theme: 'light', onChange: () => {} }), /Switch to dark theme/)
+})
+test('availability distinguishes zero readings, missing readings and inapplicable metrics', () => {
+  const service = { name: 'Hub', state: 'unknown', days: [], now }
+  const group = render(ServiceGroup, {
+    title: 'Minecraft',
+    children: createElement(ServiceRow, { ...service, players: 0, tps: null, mspt: null }),
+  })
+  assert.match(group, /<h2 id="([^"]+)">Minecraft<\/h2>.*aria-labelledby="\1"/)
+  assert.match(group, /90-day uptime/)
+  assert.match(group, /0 players · — TPS · — MSPT/)
+  assert.match(group, /aria-label="Hub daily availability, last 90 days"/)
+  assert.match(render(ServiceRow, { ...service, players: 1, tps: 20 }), /1 player · 20.0 TPS/)
+  assert.doesNotMatch(render(ServiceRow, { ...service, name: 'Wiki' }), /player|TPS|MSPT/)
+})
+test('maintenance windows and activity support resolved services and machine-readable intervals', () => {
+  const format = { formatTime: String, serviceName: (id) => (id === 'proxy' ? 'Velocity' : 'Hub') }
+  const notice = {
+    title: 'Rolling update',
+    ids: ['proxy', 'hub'],
+    kind: 'maintenance',
+    start: now,
+    end: now + 60000,
+  }
+  const window = render(StatusWindow, { notice, ...format })
+  assert.match(window, /Maintenance · Rolling update/)
+  assert.match(window, /Velocity, Hub/)
+  assert.match(window, /dateTime="2026-12-12T09:00:00.000Z"/i)
+  assert.match(window, /dateTime="2026-12-12T09:01:00.000Z"/i)
+  const incident = { ...notice, kind: 'incident', end: undefined }
+  assert.match(render(StatusWindow, { notice: incident, ...format }), /data-tone="warning"/)
+  const activity = render(ActivityList, { notices: [incident], ...format })
+  assert.match(activity, /Incident · Velocity, Hub/)
+  assert.equal(activity.match(/<time /g).length, 1)
 })
 test('chart handles empty data and draws separate lines across gaps', () => {
   const props = { range: 1, now, onRange: () => {}, points: [] }
@@ -55,10 +112,11 @@ test('chart handles empty data and draws separate lines across gaps', () => {
     points: [
       [now - 900000, 10, 20, 7],
       [now - 300000, null, 20, 7],
-      [now, 12, 20, 8],
+      [now, 12.6666667, 20, 8],
     ],
   })
   assert.match(html, /h0.1M1000/)
+  assert.match(html, /12.67 Players/)
   assert.doesNotMatch(html, /NaN/)
   assert.doesNotMatch(render(PerformanceChart, { ...props, proxy: true }), />TPS</)
 })

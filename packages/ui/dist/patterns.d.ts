@@ -7,6 +7,11 @@ type Navigation = {
     links: NavItem[];
     active?: string;
 };
+export type ColorTheme = 'dark' | 'light';
+export declare function ThemeToggle({ theme, onChange, }: {
+    theme: ColorTheme;
+    onChange: (theme: ColorTheme) => void;
+}): import("react").JSX.Element;
 export declare function SiteHeader({ brand, href, links, active, actions, }: {
     brand: ReactNode;
     href?: string;

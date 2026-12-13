@@ -4,7 +4,11 @@ import {
   StatusHero,
   StatusLegend,
   RefreshBar,
+  ServiceGroup,
   ServiceRow,
+  StatusWindow,
+  ThemeToggle,
+  ModeSprite,
   PerformanceChart,
   ActivityList,
   Callout,
@@ -39,6 +43,7 @@ import {
   PlayerIdentity,
   dayMs,
   type MetricPoint,
+  type ColorTheme,
   type ServiceState,
 } from '@left4craft/ui'
 
@@ -91,7 +96,7 @@ export const ServiceStates: Story = {
     return (
       <>
         <StatusLegend />
-        <Panel style={{ padding: 0 }}>
+        <ServiceGroup title="Availability">
           {states.map((state, i) => (
             <ServiceRow
               key={state}
@@ -102,9 +107,65 @@ export const ServiceStates: Story = {
               now={now}
             />
           ))}
-        </Panel>
+        </ServiceGroup>
         <ActivityList notices={[]} formatTime={(time) => String(time)} />
       </>
+    )
+  },
+}
+export const ScheduledWork: Story = {
+  render: function ScheduledWork() {
+    const [theme, setTheme] = useState<ColorTheme>('dark')
+    const formatTime = (time: number) => new Date(time).toISOString().slice(11, 16) + ' UTC'
+    const serviceName = (id: string) => (id === 'survival' ? 'Survival' : 'Party Games')
+    return (
+      <div className="l4c-theme" data-theme={theme} style={{ display: 'grid', gap: 20, padding: 16 }}>
+        <SiteHeader
+          brand="Left4Craft Status"
+          links={links}
+          actions={<ThemeToggle theme={theme} onChange={setTheme} />}
+        />
+        <StatusWindow
+          notice={{
+            kind: 'maintenance',
+            ids: ['survival'],
+            title: 'World backup',
+            start: now,
+            end: now + 900000,
+          }}
+          formatTime={formatTime}
+          serviceName={serviceName}
+        />
+        <ServiceGroup title="Minecraft">
+          <ServiceRow
+            icon={<ModeSprite mode="survival" />}
+            name="Survival"
+            href="#survival"
+            state="maintenance"
+            players={null}
+            tps={null}
+            days={history}
+            now={now}
+          />
+          <ServiceRow
+            icon={<ModeSprite mode="partygames" />}
+            name="Party Games"
+            href="#partygames"
+            state="online"
+            players={0}
+            tps={20}
+            days={history}
+            now={now}
+          />
+        </ServiceGroup>
+        <ActivityList
+          formatTime={formatTime}
+          serviceName={serviceName}
+          notices={[
+            { kind: 'incident', ids: ['partygames'], title: 'Performance restored', start: now - 3600000 },
+          ]}
+        />
+      </div>
     )
   },
 }

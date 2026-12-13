@@ -10,7 +10,8 @@ import {
   Users,
 } from 'lucide-react'
 import { Panel } from './core.js'
-import { PageTitle, Feedback, SegmentedControl, SelectField } from './patterns.js'
+import { StatusLandscape } from './StatusLandscape.js'
+import { Callout, PageTitle, Feedback, SegmentedControl, SelectField } from './patterns.js'
 
 export const statusLabels = {
   online: 'Operational',
@@ -147,6 +148,19 @@ export function UptimeBar({ days, now, label }: { days: ServiceDay[]; now: numbe
     </div>
   )
 }
+export function ServiceGroup({ title, children }: { title: string; children: ReactNode }) {
+  const id = useId()
+  return (
+    <div className="l4c-service-group">
+      <div>
+        <h2 id={id}>{title}</h2>
+        <small>90-day uptime</small>
+      </div>
+      <Panel aria-labelledby={id}>{children}</Panel>
+    </div>
+  )
+}
+
 export function ServiceRow({
   icon,
   name,
@@ -168,25 +182,26 @@ export function ServiceRow({
   state: ServiceState
   days: ServiceDay[]
   now: number
-  players?: number
-  tps?: number
-  mspt?: number
+  // Omit metrics that don't apply. Null marks an expected but unavailable reading.
+  players?: number | null
+  tps?: number | null
+  mspt?: number | null
 }) {
   const detail = [
-    players != null && players + ' players',
-    tps != null && tps.toFixed(1) + ' TPS',
-    mspt != null && mspt.toFixed(1) + ' MSPT',
+    players !== undefined && (players ?? '—') + (players === 1 ? ' player' : ' players'),
+    tps !== undefined && (tps?.toFixed(1) ?? '—') + ' TPS',
+    mspt !== undefined && (mspt?.toFixed(1) ?? '—') + ' MSPT',
   ]
     .filter(Boolean)
     .join(' · ')
   const body = (
     <>
-      <i>{icon}</i>
+      <i aria-hidden>{icon}</i>
       <span>
         {name}
         {detail && <small>{detail}</small>}
       </span>
-      {href && (external ? <ArrowUpRight size={16} /> : <ChevronRight size={16} />)}
+      {href && (external ? <ArrowUpRight size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />)}
     </>
   )
   return (
@@ -212,38 +227,66 @@ export function RefreshBar({
         <Clock3 size={16} />
         {children}
       </span>
-      <button type="button" disabled={busy} onClick={onRefresh}>
-        <RefreshCw size={15} />
+      <button type="button" disabled={busy} aria-busy={busy} onClick={onRefresh}>
+        <RefreshCw size={15} aria-hidden />
         {busy ? 'Refreshing…' : 'Refresh'}
       </button>
     </div>
   )
 }
+type NoticeFormat = {
+  formatTime: (time: number) => string
+  serviceName?: (id: string) => string
+}
+function NoticeTime({ notice, formatTime }: { notice: StatusNotice } & Pick<NoticeFormat, 'formatTime'>) {
+  const time = (at: number) => <time dateTime={new Date(at).toISOString()}>{formatTime(at)}</time>
+  return (
+    <span className="l4c-notice-time">
+      {time(notice.start)}
+      {notice.end != null && <> – {time(notice.end)}</>}
+    </span>
+  )
+}
+
+export function StatusWindow({
+  notice,
+  formatTime,
+  serviceName = (id) => id,
+}: { notice: StatusNotice } & NoticeFormat) {
+  const maintenance = notice.kind === 'maintenance'
+  return (
+    <Callout
+      tone={maintenance ? 'info' : 'warning'}
+      title={(maintenance ? 'Maintenance' : 'Incident') + ' · ' + notice.title}
+    >
+      <NoticeTime notice={notice} formatTime={formatTime} />
+      {' · ' + notice.ids.map(serviceName).join(', ')}
+    </Callout>
+  )
+}
+
 export function ActivityList({
   notices,
   empty = 'No incidents reported',
   formatTime,
-}: {
+  serviceName = (id) => id,
+}: NoticeFormat & {
   notices: StatusNotice[]
   empty?: string
-  formatTime: (time: number) => string
 }) {
   return (
     <div className="l4c-activity">
       {notices.length ? (
         notices.map((n) => (
           <div key={n.start + n.title}>
-            <Activity size={18} />
+            <Activity size={18} aria-hidden />
             <span>
               {n.title}
               <small>
-                {n.kind === 'maintenance' ? 'Maintenance' : 'Incident'} · {n.ids.join(', ')}
+                {n.kind === 'maintenance' ? 'Maintenance' : 'Incident'} · {n.ids.map(serviceName).join(', ')}
               </small>
             </span>
-            <time dateTime={new Date(n.start).toISOString()}>
-              {formatTime(n.start)}
-              {n.end && ' – ' + formatTime(n.end)}
-            </time>
+            <NoticeTime notice={n} formatTime={formatTime} />
           </div>
         ))
       ) : (
@@ -347,9 +390,11 @@ export function PerformanceChart({
             label={label + ' history'}
             count={samples.length}
             indexAt={nearest}
-            valueAt={(i) =>
-              format.format(samples[i][0]) + ' UTC · ' + (samples[i][field] ?? 'No data') + ' ' + label
-            }
+            valueAt={(i) => {
+              const value = samples[i][field]
+              const reading = value == null ? 'No data' : Number(value.toFixed(2)) + ' ' + label
+              return format.format(samples[i][0]) + ' UTC · ' + reading
+            }}
           >
             {(i) => (
               <svg role="img" aria-labelledby={id} viewBox="0 0 1000 180" preserveAspectRatio="none">
@@ -403,7 +448,7 @@ export function summarizeStatus(readings: MonitorReading[], mode: 'loading' | 's
     offline: readings.some((r) => r.id === 'proxy' && r.state === 'offline')
       ? 'Network outage'
       : 'Partial outage',
-    severe: 'Degraded performance',
+    severe: 'Severe lag',
     degraded: 'Degraded performance',
     unknown: 'Monitoring impaired',
     maintenance: 'Scheduled maintenance',
@@ -416,11 +461,13 @@ export function StatusHero({
   mode = 'ready',
   serviceName,
   art,
+  animated = true,
 }: {
   readings: MonitorReading[]
   mode?: 'loading' | 'ready' | 'stale'
   serviceName?: string
   art?: ReactNode
+  animated?: boolean
 }) {
   const { title, state } = summarizeStatus(readings, mode)
   const selected = serviceName ? readings[0] : readings.find((r) => r.id === 'proxy')
@@ -434,7 +481,7 @@ export function StatusHero({
           : readings.filter((r) => r.state === 'online').length + ' of ' + readings.length + ' operational'
   return (
     <section className="l4c-status-hero" data-state={state} aria-live="polite">
-      {art}
+      {art === undefined ? <StatusLandscape state={state} animated={animated} /> : art}
       <div>
         <PageTitle
           eyebrow={

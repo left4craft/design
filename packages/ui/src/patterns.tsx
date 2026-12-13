@@ -8,7 +8,9 @@ import {
   Copy,
   Info,
   Menu,
+  Moon,
   Search,
+  Sun,
   TriangleAlert,
   X,
   CircleCheck,
@@ -21,6 +23,29 @@ import { Button, SearchField } from './core.js'
 
 export type NavItem = { label: string; href: string }
 type Navigation = { links: NavItem[]; active?: string }
+
+export type ColorTheme = 'dark' | 'light'
+export function ThemeToggle({
+  theme,
+  onChange,
+}: {
+  theme: ColorTheme
+  onChange: (theme: ColorTheme) => void
+}) {
+  const next = theme === 'dark' ? 'light' : 'dark'
+  const Icon = next === 'light' ? Sun : Moon
+  return (
+    <button
+      type="button"
+      className="l4c-theme-toggle"
+      aria-label="Toggle color theme"
+      title={'Switch to ' + next + ' theme'}
+      onClick={() => onChange(next)}
+    >
+      <Icon size={19} aria-hidden />
+    </button>
+  )
+}
 
 export function SiteHeader({
   brand,

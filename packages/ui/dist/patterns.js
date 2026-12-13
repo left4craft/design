@@ -1,7 +1,12 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useId, useRef, useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, Copy, Info, Menu, Search, TriangleAlert, X, CircleCheck, Lightbulb, Quote, MessageCircleQuestion, LoaderCircle, } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, Copy, Info, Menu, Moon, Search, Sun, TriangleAlert, X, CircleCheck, Lightbulb, Quote, MessageCircleQuestion, LoaderCircle, } from 'lucide-react';
 import { Button, SearchField } from './core.js';
+export function ThemeToggle({ theme, onChange, }) {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const Icon = next === 'light' ? Sun : Moon;
+    return (_jsx("button", { type: "button", className: "l4c-theme-toggle", "aria-label": "Toggle color theme", title: 'Switch to ' + next + ' theme', onClick: () => onChange(next), children: _jsx(Icon, { size: 19, "aria-hidden": true }) }));
+}
 export function SiteHeader({ brand, href = '/', links, active, actions, }) {
     const [open, set] = useState(false);
     const id = useId();

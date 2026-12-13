@@ -13,9 +13,11 @@ import {
   SiteHeader,
   SiteFooter,
   Steps,
+  ThemeToggle,
   VoteList,
+  type ColorTheme,
 } from '@left4craft/ui'
-import { Moon, Sun, Gamepad2, Heart } from 'lucide-react'
+import { Gamepad2, Heart } from 'lucide-react'
 import logo from '../art/logo.png'
 import { Network } from './Network'
 import { Orders, Login, Shop } from './Shop'
@@ -174,7 +176,7 @@ function Policies({ privacy }: { privacy: boolean }) {
 
 function Preview() {
   const [path, go] = useState(location.hash.slice(1) || 'status')
-  const [light, toggle] = useState(false)
+  const [theme, setTheme] = useState<ColorTheme>('dark')
   const [page, id, anchor] = path.split('/')
   useEffect(() => {
     const handle = () => go(location.hash.slice(1) || 'status')
@@ -199,7 +201,7 @@ function Preview() {
           ))}
         </select>
       </div>
-      <div className="l4c-theme" data-theme={light ? 'light' : 'dark'}>
+      <div className="l4c-theme" data-theme={theme}>
         <SiteHeader
           brand={
             <>
@@ -212,9 +214,7 @@ function Preview() {
           active={'#' + page}
           actions={
             <div className="row">
-              <button className="theme" onClick={() => toggle(!light)} aria-label="Toggle color theme">
-                {light ? <Moon size={19} /> : <Sun size={19} />}
-              </button>
+              <ThemeToggle theme={theme} onChange={setTheme} />
               <ButtonLink size="small" href="#login" variant="primary">
                 Log in
               </ButtonLink>

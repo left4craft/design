@@ -39,6 +39,10 @@ export declare function UptimeBar({ days, now, label }: {
     now: number;
     label: string;
 }): import("react").JSX.Element;
+export declare function ServiceGroup({ title, children }: {
+    title: string;
+    children: ReactNode;
+}): import("react").JSX.Element;
 export declare function ServiceRow({ icon, name, state, href, external, reason, days, now, players, tps, mspt, }: {
     icon: ReactNode;
     name: string;
@@ -48,19 +52,25 @@ export declare function ServiceRow({ icon, name, state, href, external, reason, 
     state: ServiceState;
     days: ServiceDay[];
     now: number;
-    players?: number;
-    tps?: number;
-    mspt?: number;
+    players?: number | null;
+    tps?: number | null;
+    mspt?: number | null;
 }): import("react").JSX.Element;
 export declare function RefreshBar({ children, busy, onRefresh, }: {
     children: ReactNode;
     busy: boolean;
     onRefresh: () => void;
 }): import("react").JSX.Element;
-export declare function ActivityList({ notices, empty, formatTime, }: {
+type NoticeFormat = {
+    formatTime: (time: number) => string;
+    serviceName?: (id: string) => string;
+};
+export declare function StatusWindow({ notice, formatTime, serviceName, }: {
+    notice: StatusNotice;
+} & NoticeFormat): import("react").JSX.Element;
+export declare function ActivityList({ notices, empty, formatTime, serviceName, }: NoticeFormat & {
     notices: StatusNotice[];
     empty?: string;
-    formatTime: (time: number) => string;
 }): import("react").JSX.Element;
 export declare function PerformanceChart({ points, range, onRange, now, proxy, loading, error, }: {
     points: MetricPoint[];
@@ -83,9 +93,11 @@ export declare function summarizeStatus(readings: MonitorReading[], mode: 'loadi
     state: "online" | "degraded" | "severe" | "offline" | "maintenance" | "unknown";
     title: string;
 };
-export declare function StatusHero({ readings, mode, serviceName, art, }: {
+export declare function StatusHero({ readings, mode, serviceName, art, animated, }: {
     readings: MonitorReading[];
     mode?: 'loading' | 'ready' | 'stale';
     serviceName?: string;
     art?: ReactNode;
+    animated?: boolean;
 }): import("react").JSX.Element;
+export {};

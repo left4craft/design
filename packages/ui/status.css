@@ -32,7 +32,7 @@
 .l4c-state,
 .l4c-refresh,
 .l4c-dates,
-.l4c-activity time,
+.l4c-activity .l4c-notice-time,
 .l4c-plot figcaption {
   font-size: 13px;
   font-weight: 650;
@@ -51,6 +51,17 @@
   flex-wrap: wrap;
   gap: 10px 20px;
 }
+.l4c-service-group > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 14px;
+}
+.l4c-service-group > .l4c-panel {
+  padding: 0;
+}
 .l4c-service {
   display: grid;
   grid-template-columns: minmax(210px, 1fr) 136px minmax(0, 1.9fr);
@@ -67,6 +78,17 @@
   color: var(--l4c-text);
   text-decoration: none;
   gap: 12px;
+  overflow-wrap: anywhere;
+}
+.l4c-service > :first-child > svg {
+  flex: none;
+}
+.l4c-service img {
+  image-rendering: pixelated;
+}
+.l4c-service .l4c-sprite {
+  width: 32px;
+  height: 32px;
 }
 .l4c-service > a:hover,
 .l4c-refresh button,
@@ -159,13 +181,20 @@
 .l4c-refresh button {
   padding: 8px;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .l4c-refresh button[aria-busy='true'] svg {
+    animation: l4c-turn 1.5s linear infinite;
+  }
+}
 .l4c-activity > div {
   gap: 14px;
   flex-wrap: wrap;
   padding: 14px 0;
+  overflow-wrap: anywhere;
 }
-.l4c-activity > div span {
+.l4c-activity > div > span:nth-child(2) {
   margin-right: auto;
+  flex: 1 1 min(18rem, calc(100% - 32px));
 }
 .l4c-plot > div:first-child {
   align-items: end;
@@ -244,6 +273,12 @@
 .l4c-status-hero[data-state='offline'] {
   --signal: var(--l4c-danger);
 }
+.l4c-status-hero[data-state='severe'] {
+  --signal: var(--l4c-severe);
+}
+.l4c-status-hero[data-state='unknown'] {
+  --signal: var(--l4c-muted);
+}
 .l4c-status-hero[data-state='maintenance'] {
   --signal: var(--l4c-info);
 }
@@ -275,6 +310,16 @@
   z-index: -1;
   mask-image: linear-gradient(90deg, transparent, #000 45%);
 }
+.l4c-status-hero > canvas[data-scene] {
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+  image-rendering: pixelated;
+}
+.l4c-status-hero > div {
+  max-width: 47%;
+  overflow-wrap: anywhere;
+}
 @media (max-width: 760px) {
   .l4c-status-hero:has(canvas) {
     padding: 24px 20px 185px;
@@ -285,6 +330,13 @@
     width: 100%;
     height: 190px;
     mask-image: linear-gradient(transparent, #000 60%);
+  }
+  .l4c-status-hero > canvas[data-scene] {
+    height: 190px;
+    mask-image: linear-gradient(transparent, #000 32%);
+  }
+  .l4c-status-hero > div {
+    max-width: 100%;
   }
   .l4c-status-hero h1 {
     font-size: 48px;

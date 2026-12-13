@@ -2,7 +2,8 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { useId, useState } from 'react';
 import { ArrowUpRight, ChevronRight, Clock3, RefreshCw, Activity, CircleCheck, Radio, Users, } from 'lucide-react';
 import { Panel } from './core.js';
-import { PageTitle, Feedback, SegmentedControl, SelectField } from './patterns.js';
+import { StatusLandscape } from './StatusLandscape.js';
+import { Callout, PageTitle, Feedback, SegmentedControl, SelectField } from './patterns.js';
 export const statusLabels = {
     online: 'Operational',
     degraded: 'Degraded',
@@ -58,22 +59,34 @@ export function UptimeBar({ days, now, label }) {
     const { timeline, uptime } = availability(days, now);
     return (_jsxs("div", { className: "l4c-uptime", children: [_jsx(Scrubber, { label: label + ' daily availability, last 90 days', count: timeline.length, valueAt: (i) => timeline[i].date + ' UTC · ' + timeline[i].summary, children: (index) => (_jsx("div", { className: "l4c-bars", children: timeline.map((d, i) => (_jsx("i", { "data-state": d.state, "data-active": index === i }, d.date))) })) }), _jsx("strong", { children: uptime })] }));
 }
+export function ServiceGroup({ title, children }) {
+    const id = useId();
+    return (_jsxs("div", { className: "l4c-service-group", children: [_jsxs("div", { children: [_jsx("h2", { id: id, children: title }), _jsx("small", { children: "90-day uptime" })] }), _jsx(Panel, { "aria-labelledby": id, children: children })] }));
+}
 export function ServiceRow({ icon, name, state, href, external, reason, days, now, players, tps, mspt, }) {
     const detail = [
-        players != null && players + ' players',
-        tps != null && tps.toFixed(1) + ' TPS',
-        mspt != null && mspt.toFixed(1) + ' MSPT',
+        players !== undefined && (players ?? '—') + (players === 1 ? ' player' : ' players'),
+        tps !== undefined && (tps?.toFixed(1) ?? '—') + ' TPS',
+        mspt !== undefined && (mspt?.toFixed(1) ?? '—') + ' MSPT',
     ]
         .filter(Boolean)
         .join(' · ');
-    const body = (_jsxs(_Fragment, { children: [_jsx("i", { children: icon }), _jsxs("span", { children: [name, detail && _jsx("small", { children: detail })] }), href && (external ? _jsx(ArrowUpRight, { size: 16 }) : _jsx(ChevronRight, { size: 16 }))] }));
+    const body = (_jsxs(_Fragment, { children: [_jsx("i", { "aria-hidden": true, children: icon }), _jsxs("span", { children: [name, detail && _jsx("small", { children: detail })] }), href && (external ? _jsx(ArrowUpRight, { size: 16, "aria-hidden": true }) : _jsx(ChevronRight, { size: 16, "aria-hidden": true }))] }));
     return (_jsxs("div", { className: "l4c-service", children: [href ? _jsx("a", { href: href, children: body }) : _jsx("div", { children: body }), _jsx(StatusBadge, { state: state, reason: reason }), _jsx(UptimeBar, { days: days, label: name, now: now })] }));
 }
 export function RefreshBar({ children, busy, onRefresh, }) {
-    return (_jsxs("div", { className: "l4c-refresh", children: [_jsxs("span", { children: [_jsx(Clock3, { size: 16 }), children] }), _jsxs("button", { type: "button", disabled: busy, onClick: onRefresh, children: [_jsx(RefreshCw, { size: 15 }), busy ? 'Refreshing…' : 'Refresh'] })] }));
+    return (_jsxs("div", { className: "l4c-refresh", children: [_jsxs("span", { children: [_jsx(Clock3, { size: 16 }), children] }), _jsxs("button", { type: "button", disabled: busy, "aria-busy": busy, onClick: onRefresh, children: [_jsx(RefreshCw, { size: 15, "aria-hidden": true }), busy ? 'Refreshing…' : 'Refresh'] })] }));
 }
-export function ActivityList({ notices, empty = 'No incidents reported', formatTime, }) {
-    return (_jsx("div", { className: "l4c-activity", children: notices.length ? (notices.map((n) => (_jsxs("div", { children: [_jsx(Activity, { size: 18 }), _jsxs("span", { children: [n.title, _jsxs("small", { children: [n.kind === 'maintenance' ? 'Maintenance' : 'Incident', " \u00B7 ", n.ids.join(', ')] })] }), _jsxs("time", { dateTime: new Date(n.start).toISOString(), children: [formatTime(n.start), n.end && ' – ' + formatTime(n.end)] })] }, n.start + n.title)))) : (_jsx("p", { children: empty })) }));
+function NoticeTime({ notice, formatTime }) {
+    const time = (at) => _jsx("time", { dateTime: new Date(at).toISOString(), children: formatTime(at) });
+    return (_jsxs("span", { className: "l4c-notice-time", children: [time(notice.start), notice.end != null && _jsxs(_Fragment, { children: [" \u2013 ", time(notice.end)] })] }));
+}
+export function StatusWindow({ notice, formatTime, serviceName = (id) => id, }) {
+    const maintenance = notice.kind === 'maintenance';
+    return (_jsxs(Callout, { tone: maintenance ? 'info' : 'warning', title: (maintenance ? 'Maintenance' : 'Incident') + ' · ' + notice.title, children: [_jsx(NoticeTime, { notice: notice, formatTime: formatTime }), ' · ' + notice.ids.map(serviceName).join(', ')] }));
+}
+export function ActivityList({ notices, empty = 'No incidents reported', formatTime, serviceName = (id) => id, }) {
+    return (_jsx("div", { className: "l4c-activity", children: notices.length ? (notices.map((n) => (_jsxs("div", { children: [_jsx(Activity, { size: 18, "aria-hidden": true }), _jsxs("span", { children: [n.title, _jsxs("small", { children: [n.kind === 'maintenance' ? 'Maintenance' : 'Incident', " \u00B7 ", n.ids.map(serviceName).join(', ')] })] }), _jsx(NoticeTime, { notice: n, formatTime: formatTime })] }, n.start + n.title)))) : (_jsx("p", { children: empty })) }));
 }
 const metrics = ['Players', 'TPS', 'MSPT'];
 const ranges = [1, 7, 30, 90].map((value) => ({ value, label: value === 1 ? '24h' : value + 'd' }));
@@ -123,7 +136,11 @@ export function PerformanceChart({ points, range, onRange, now, proxy, loading, 
         paths.push((move ? 'M' : 'L') + x(p[0]) + ',' + y(v) + (move ? 'h0.1' : ''));
         previous = p[0];
     }
-    return (_jsxs(Panel, { className: "l4c-plot", children: [_jsxs("div", { children: [_jsx(SelectField, { label: "Metric", value: field, onChange: (e) => select(+e.target.value), children: metrics.slice(0, proxy ? 1 : 3).map((m, i) => (_jsx("option", { value: i + 1, children: m }, m))) }), _jsx(SegmentedControl, { label: "Time range", options: ranges, value: range, onChange: onRange })] }), loading ? (_jsx(Feedback, { state: "loading", title: "Loading samples\u2026" })) : error ? (_jsx(Feedback, { state: "error", title: error })) : !data.length ? (_jsx(Feedback, { state: "empty", title: "Waiting for five-minute samples" })) : (_jsxs("figure", { children: [_jsxs("figcaption", { id: id, children: [label, " \u00B7 UTC"] }), _jsxs("div", { className: "l4c-axis", children: [_jsx("span", { children: high }), _jsx("span", { children: (high + low) / 2 }), _jsx("span", { children: low })] }), _jsx(Scrubber, { label: label + ' history', count: samples.length, indexAt: nearest, valueAt: (i) => format.format(samples[i][0]) + ' UTC · ' + (samples[i][field] ?? 'No data') + ' ' + label, children: (i) => (_jsxs("svg", { role: "img", "aria-labelledby": id, viewBox: "0 0 1000 180", preserveAspectRatio: "none", children: [_jsx("path", { d: "M0 0H1000M0 90H1000M0 180H1000", stroke: "var(--l4c-rule)" }), _jsx("path", { d: paths.join(''), stroke: "var(--l4c-success)", fill: "none", strokeWidth: "2", strokeLinecap: "round", vectorEffect: "non-scaling-stroke" }), i >= 0 && (_jsx("path", { d: 'M' + x(samples[i][0]) + ' 0v180', stroke: "var(--l4c-accent)", strokeWidth: "2" }))] })) }, range + '-' + field), _jsx("div", { className: "l4c-dates", children: [0, 0.5, 1].map((t) => (_jsx("span", { children: range === 1
+    return (_jsxs(Panel, { className: "l4c-plot", children: [_jsxs("div", { children: [_jsx(SelectField, { label: "Metric", value: field, onChange: (e) => select(+e.target.value), children: metrics.slice(0, proxy ? 1 : 3).map((m, i) => (_jsx("option", { value: i + 1, children: m }, m))) }), _jsx(SegmentedControl, { label: "Time range", options: ranges, value: range, onChange: onRange })] }), loading ? (_jsx(Feedback, { state: "loading", title: "Loading samples\u2026" })) : error ? (_jsx(Feedback, { state: "error", title: error })) : !data.length ? (_jsx(Feedback, { state: "empty", title: "Waiting for five-minute samples" })) : (_jsxs("figure", { children: [_jsxs("figcaption", { id: id, children: [label, " \u00B7 UTC"] }), _jsxs("div", { className: "l4c-axis", children: [_jsx("span", { children: high }), _jsx("span", { children: (high + low) / 2 }), _jsx("span", { children: low })] }), _jsx(Scrubber, { label: label + ' history', count: samples.length, indexAt: nearest, valueAt: (i) => {
+                            const value = samples[i][field];
+                            const reading = value == null ? 'No data' : Number(value.toFixed(2)) + ' ' + label;
+                            return format.format(samples[i][0]) + ' UTC · ' + reading;
+                        }, children: (i) => (_jsxs("svg", { role: "img", "aria-labelledby": id, viewBox: "0 0 1000 180", preserveAspectRatio: "none", children: [_jsx("path", { d: "M0 0H1000M0 90H1000M0 180H1000", stroke: "var(--l4c-rule)" }), _jsx("path", { d: paths.join(''), stroke: "var(--l4c-success)", fill: "none", strokeWidth: "2", strokeLinecap: "round", vectorEffect: "non-scaling-stroke" }), i >= 0 && (_jsx("path", { d: 'M' + x(samples[i][0]) + ' 0v180', stroke: "var(--l4c-accent)", strokeWidth: "2" }))] })) }, range + '-' + field), _jsx("div", { className: "l4c-dates", children: [0, 0.5, 1].map((t) => (_jsx("span", { children: range === 1
                                 ? new Date(start + t * duration).toISOString().slice(11, 16)
                                 : new Date(start + t * duration).toISOString().slice(5, 10) }, t))) })] }))] }));
 }
@@ -139,14 +156,14 @@ export function summarizeStatus(readings, mode) {
         offline: readings.some((r) => r.id === 'proxy' && r.state === 'offline')
             ? 'Network outage'
             : 'Partial outage',
-        severe: 'Degraded performance',
+        severe: 'Severe lag',
         degraded: 'Degraded performance',
         unknown: 'Monitoring impaired',
         maintenance: 'Scheduled maintenance',
     };
     return { state, title: titles[state] };
 }
-export function StatusHero({ readings, mode = 'ready', serviceName, art, }) {
+export function StatusHero({ readings, mode = 'ready', serviceName, art, animated = true, }) {
     const { title, state } = summarizeStatus(readings, mode);
     const selected = serviceName ? readings[0] : readings.find((r) => r.id === 'proxy');
     const status = mode === 'loading'
@@ -156,5 +173,5 @@ export function StatusHero({ readings, mode = 'ready', serviceName, art, }) {
             : serviceName
                 ? (selected?.reason ?? 'No data')
                 : readings.filter((r) => r.state === 'online').length + ' of ' + readings.length + ' operational';
-    return (_jsxs("section", { className: "l4c-status-hero", "data-state": state, "aria-live": "polite", children: [art, _jsxs("div", { children: [_jsx(PageTitle, { eyebrow: _jsxs(_Fragment, { children: [_jsx(Radio, { size: 16 }), serviceName ? 'Service status' : 'Network status'] }), children: mode === 'ready' && serviceName ? serviceName : title }), _jsxs("div", { children: [_jsxs("span", { children: [state === 'online' ? _jsx(CircleCheck, { size: 17 }) : _jsx(Activity, { size: 17 }), status] }), mode === 'ready' && selected?.players != null && (_jsxs("span", { children: [_jsx(Users, { size: 17 }), selected.players, " online"] }))] })] })] }));
+    return (_jsxs("section", { className: "l4c-status-hero", "data-state": state, "aria-live": "polite", children: [art === undefined ? _jsx(StatusLandscape, { state: state, animated: animated }) : art, _jsxs("div", { children: [_jsx(PageTitle, { eyebrow: _jsxs(_Fragment, { children: [_jsx(Radio, { size: 16 }), serviceName ? 'Service status' : 'Network status'] }), children: mode === 'ready' && serviceName ? serviceName : title }), _jsxs("div", { children: [_jsxs("span", { children: [state === 'online' ? _jsx(CircleCheck, { size: 17 }) : _jsx(Activity, { size: 17 }), status] }), mode === 'ready' && selected?.players != null && (_jsxs("span", { children: [_jsx(Users, { size: 17 }), selected.players, " online"] }))] })] })] }));
 }

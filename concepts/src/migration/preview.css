@@ -46,8 +46,7 @@ main {
 }
 .row,
 .spread,
-.row > span,
-.theme {
+.row > span {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -56,17 +55,7 @@ main {
 .spread {
   justify-content: space-between;
 }
-.theme {
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  color: var(--l4c-accent);
-}
-.section-title {
-  margin-bottom: 14px;
-}
-.l4c-product img,
-.l4c-service img {
+.l4c-product img {
   image-rendering: pixelated;
 }
 .scenery {

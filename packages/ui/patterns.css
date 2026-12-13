@@ -111,6 +111,17 @@
 .l4c-brand img {
   width: 39px;
 }
+.l4c-theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--l4c-accent);
+  border-radius: var(--l4c-control-radius);
+}
+.l4c-theme-toggle:hover {
+  background: var(--l4c-rule);
+}
 .l4c-header nav > button {
   display: none;
 }
