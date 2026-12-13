@@ -1,6 +1,6 @@
 # Left4Craft · Ember Pixel
 
-A React 19 and TypeScript component library, Tailwind CSS 4 theme, Storybook, and working page examples. The package is private while the design is being refined. The website, status app and wiki remain separate.
+A React 19 and TypeScript component library, Tailwind CSS 4 theme, Storybook, and working page examples. Install the package from a tagged Git revision. The private flag prevents accidental publication to npm. The website, status app and wiki remain separate.
 
 [Migration map](docs/migration.md) · [Homepage](concepts/previews/pixel/home.jpg) · [Components](concepts/previews/pixel/components.jpg) · [Store](concepts/previews/pixel/store.jpg) · [Bans](concepts/previews/pixel/bans.jpg) · [Wiki](concepts/previews/pixel/wiki.jpg) · [Assets](concepts/previews/pixel/assets.png) · [Pixel art guide](docs/pixel-art.md)
 
@@ -10,7 +10,7 @@ Use Node 22.12+ or Node 24 and pnpm 10. Run these commands from the repo root.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm build
+pnpm build:preview
 pnpm test
 ```
 
@@ -20,14 +20,24 @@ Open `concepts/dist/index.html` directly for the offline explorer. Select **Migr
 | --- | --- |
 | `pnpm dev` | Run the page explorer |
 | `pnpm storybook` | Start the component workbench on port 6006 |
-| `pnpm --filter @left4craft/ui dev` | Rebuild TypeScript while editing library components in a second terminal |
+| `pnpm ui:watch` | Rebuild TypeScript while editing library components in a second terminal |
 | `pnpm build:storybook` | Type-check and build the workbench into `storybook-static/` |
 | `pnpm art` | Regenerate the 19 native PNGs from their pixel masters |
 | `pnpm test` | Check component markup, palette contrast, artwork dimensions, alpha and reproducibility |
 
-## Use in a workspace app
+## Use in another repository
 
-Add `"@left4craft/ui": "workspace:*"` to dependencies, run `pnpm install` and `pnpm ui`, then import the theme once in your app stylesheet.
+Install a tag that exists on GitHub, or replace the tag with a commit hash. For example, after releasing v0.1.0, use this dependency with npm or pnpm and commit the resulting lockfile.
+
+```json
+{
+  "dependencies": {
+    "@left4craft/ui": "github:left4craft/design#v0.1.0"
+  }
+}
+```
+
+The app supplies React 19 and React DOM 19. Import the CSS once in the global entry point. For Next.js Pages Router with Tailwind 3, add `import '@left4craft/ui/styles.css'` in `pages/_app.js`. For Tailwind 4 use the following stylesheet.
 
 ```css
 @import 'tailwindcss';
@@ -55,6 +65,14 @@ export function StartPlaying() {
   )
 }
 ```
+
+## Cutting a Git release
+
+The root manifest exports the library from `packages/ui`. The local explorer uses `workspace:*`. Keep the compiled JavaScript and declarations under `packages/ui/dist` in Git so consumers can disable install scripts. The preview build is named `build:preview` to avoid npm running dependency preparation for a root `build` script.
+
+1. Set the release version in the root manifest. Run `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm build:preview` and `pnpm build:storybook`.
+2. Review and commit the source changes and matching generated files. Check `git status --short packages/ui/dist` after rebuilding to catch drift.
+3. Tag that commit with the version prefixed by `v` and push the branch and tag. Use a fresh tag for each release.
 
 ## Design decisions
 

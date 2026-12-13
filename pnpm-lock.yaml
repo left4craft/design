@@ -7,10 +7,17 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@fontsource-variable/plus-jakarta-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/jersey-10':
+        specifier: ^5.2.0
+        version: 5.3.1
+      lucide-react:
+        specifier: ^0.564.0
+        version: 0.564.0(react@19.3.1)
     devDependencies:
-      '@left4craft/ui':
-        specifier: workspace:*
-        version: link:packages/ui
       '@storybook/react-vite':
         specifier: ^10.4.6
         version: 10.6.10(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.70.2)(storybook@10.6.10(@types/react@19.3.3)(react@19.3.1))(typescript@5.9.3)(vite@7.3.8(jiti@2.7.0)(lightningcss@1.33.0))
@@ -20,6 +27,9 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.3.0(@types/react@19.3.3)
+      pngjs:
+        specifier: ^7.0.0
+        version: 7.0.0
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -46,7 +56,7 @@ importers:
         version: 5.3.1
       '@left4craft/ui':
         specifier: workspace:*
-        version: link:../packages/ui
+        version: link:..
       lucide-react:
         specifier: ^0.564.0
         version: 0.564.0(react@19.3.1)
@@ -81,37 +91,6 @@ importers:
       vite-plugin-singlefile:
         specifier: ^2.3.0
         version: 2.3.4(rollup@4.70.2)(vite@7.3.8(jiti@2.7.0)(lightningcss@1.33.0))
-
-  packages/ui:
-    dependencies:
-      '@fontsource-variable/plus-jakarta-sans':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/jersey-10':
-        specifier: ^5.2.0
-        version: 5.3.1
-      lucide-react:
-        specifier: ^0.564.0
-        version: 0.564.0(react@19.3.1)
-      react:
-        specifier: ^19.0.0
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.0.0
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@types/react':
-        specifier: ^19
-        version: 19.3.3
-      '@types/react-dom':
-        specifier: ^19
-        version: 19.3.0(@types/react@19.3.3)
-      pngjs:
-        specifier: ^7.0.0
-        version: 7.0.0
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
 
 packages:
 

@@ -1,6 +1,6 @@
 # Left4Craft design explorer
 
-Open `dist/index.html` for the self-contained preview. To recreate it, run `pnpm install` and `pnpm build` from the design repo root. Use `pnpm dev` for development.
+Open `dist/index.html` for the self-contained preview. To recreate it, run `pnpm install` and `pnpm build:preview` from the design repo root. Use `pnpm dev` for development.
 
 **Ember Pixel** opens by default. It combines Ember’s softly rounded UI with Jersey 10 for the main title on each page. Plus Jakarta Sans covers section headings, controls and body text. See the [component library](../README.md) and [art guide](../docs/pixel-art.md).
 

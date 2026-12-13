@@ -2,7 +2,7 @@
 
 The design workspace provides 49 React components. The applications own routing, data, content, permissions and external services. The sample pages use local state and fixtures. No sign-in emails, orders, votes or service requests are sent by the components. Voting links open the existing external directories when selected.
 
-Run `pnpm build` in the design repo. Open `concepts/dist/migration.html` or choose **Migration** in the first selector of the design explorer. Use the top-right selector to jump between examples. Desktop and phone renders are linked below.
+Run `pnpm build:preview` in the design repo. Open `concepts/dist/migration.html` or choose **Migration** in the first selector of the design explorer. Use the top-right selector to jump between examples. Desktop and phone renders are linked below.
 
 ## Website
 
@@ -54,4 +54,4 @@ Reviewed the Svelte dashboard, service detail route, chart, daily bars and the c
 
 Import `@left4craft/ui/styles.css` once, or use the [Tailwind setup](../README.md). Wrap app content in `<div className="l4c-theme">` to opt into the component typography and native control defaults. Use `data-theme="light"` on the same element for the optional light appearance. Keep dialogs inside this boundary. The library uses React 19, native form controls and the browser's modal dialog behavior.
 
-The separate repositories will need a distribution mechanism for the private package before adoption. The design repo currently links the package locally using pnpm workspaces. No package was published or application rewritten.
+Use a [tagged Git dependency](../README.md#use-in-another-repository) in each consumer. Only the local explorer uses a workspace dependency.

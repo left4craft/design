@@ -3,3 +3,6 @@ dist/
 storybook-static/
 .DS_Store
 *.log
+
+# Direct Git installs consume precompiled JavaScript and declarations.
+!packages/ui/dist/
