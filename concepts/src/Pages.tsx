@@ -317,7 +317,7 @@ export function Bans() {
         <ButtonLink
           size="small"
           className="btn secondary small"
-          href="https://wiki.left4craft.org/rules/"
+          href="https://wiki.left4craft.com/rules/"
           target="_blank"
           rel="noreferrer"
         >
@@ -456,7 +456,7 @@ const guides = [
     group: 'Basics',
     lead: 'Left4Craft is a small community server for Minecraft Java Edition.',
     section: 'Join the server',
-    body: 'Choose Multiplayer, then Add Server. Set the name to Left4Craft and enter mc.left4craft.org as the address. Select Done, then Join Server.',
+    body: 'Choose Multiplayer, then Add Server. Set the name to Left4Craft and enter mc.left4craft.com as the address. Select Done, then Join Server.',
     tip: 'In the Hub, right-click your compass to choose a game mode.',
     next: 'Choose a world',
     detail:
@@ -705,7 +705,7 @@ export function Wiki() {
             </div>
           </section>
         ) : (
-          <a className="rulesLink" href="https://wiki.left4craft.org/rules/" target="_blank" rel="noreferrer">
+          <a className="rulesLink" href="https://wiki.left4craft.com/rules/" target="_blank" rel="noreferrer">
             Read the full server rules <ArrowUpRight size={16} />
           </a>
         )}

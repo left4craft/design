@@ -23,16 +23,16 @@ export const ModeCards: StoryObj = {
         gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))',
       }}
     >
-      <GameModeCard name="Survival" mode="survival" href="https://wiki.left4craft.org/gamemodes/survival/">
+      <GameModeCard name="Survival" mode="survival" href="https://wiki.left4craft.com/gamemodes/survival/">
         Claim land, trade with players and build a town together.
       </GameModeCard>
-      <GameModeCard name="Creative" mode="creative" href="https://wiki.left4craft.org/gamemodes/creative/">
+      <GameModeCard name="Creative" mode="creative" href="https://wiki.left4craft.com/gamemodes/creative/">
         Experiment with redstone and build on your own 101 × 101 plot.
       </GameModeCard>
       <GameModeCard
         name="Party Games"
         mode="partygames"
-        href="https://wiki.left4craft.org/gamemodes/partygames/"
+        href="https://wiki.left4craft.com/gamemodes/partygames/"
       >
         Bring 4–8 friends for a round of custom minigames.
       </GameModeCard>
@@ -67,7 +67,7 @@ export const Controls: StoryObj = {
   render: () => (
     <Panel style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, maxWidth: 640 }}>
       <Button>Play Now</Button>
-      <ButtonLink href="https://wiki.left4craft.org">Player guide</ButtonLink>
+      <ButtonLink href="https://wiki.left4craft.com">Player guide</ButtonLink>
       <Button size="small">Save</Button>
       <Button disabled>Unavailable</Button>
       <SearchField label="Search guides" placeholder="Search guides" />

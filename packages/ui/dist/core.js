@@ -20,7 +20,7 @@ export function Badge({ className, ...props }) {
 export function SearchField({ label, className, ...props }) {
     return (_jsxs("label", { className: classes('l4c-search', className), children: [_jsx(Search, { size: 19, "aria-hidden": true }), _jsx("input", { type: "search", "aria-label": label, ...props })] }));
 }
-export function ServerAddress({ address = 'mc.left4craft.org', className, }) {
+export function ServerAddress({ address = 'mc.left4craft.com', className, }) {
     const [status, setStatus] = useState('Copy IP');
     const field = useRef(null);
     useEffect(() => {

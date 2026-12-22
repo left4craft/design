@@ -115,7 +115,7 @@ export function Assets({ selected, onSelect }: { selected: string; onSelect: (sr
         ))}
       </div>
       <Panel className="listing">
-        <img width={936} src={banner} alt="Left4Craft • mc.left4craft.org, campfire and cabin at dusk" />
+        <img width={936} src={banner} alt="Left4Craft • mc.left4craft.com, campfire and cabin at dusk" />
         <div className="art-caption">
           <Save src={banner} file="server-banner" label="Server listing banner" />
           <small>468 × 60</small>

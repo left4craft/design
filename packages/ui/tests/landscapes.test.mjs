@@ -12,7 +12,7 @@ test('the page heading and action work before the canvas mounts', () => {
     createElement(PageHero, { title: 'Join Left4Craft', scene: join }, createElement(ServerAddress)),
   )
   assert.match(html, /<h1>Join Left4Craft<\/h1>/)
-  assert.match(html, /mc\.left4craft\.org/)
+  assert.match(html, /mc\.left4craft\.com/)
   assert.match(html, /<canvas [^>]*width="320" height="96" aria-hidden="true"/)
 })
 

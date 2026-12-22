@@ -17,7 +17,7 @@ test('actions preserve native semantics', () => {
   assert.match(render(SearchField, { label: 'Find a guide' }), /aria-label="Find a guide"/)
 })
 test('server, mode and store text render without browser APIs', () => {
-  assert.match(render(ServerAddress, {}), /mc\.left4craft\.org/)
+  assert.match(render(ServerAddress, {}), /mc\.left4craft\.com/)
   assert.match(
     render(GameModeCard, { name: 'Creative', mode: 'creative', href: '/creative', children: 'Build a home' }),
     /<h3>Creative<\/h3><p>Build a home<\/p>/,

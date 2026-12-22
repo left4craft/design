@@ -182,7 +182,7 @@ const modes = [
   },
 ]
 const discord = 'https://l4c.link/discord',
-  wiki = 'https://wiki.left4craft.org'
+  wiki = 'https://wiki.left4craft.com'
 const external = { target: '_blank', rel: 'noreferrer' }
 type Join = { join: () => void }
 const params = new URLSearchParams(location.search)
@@ -278,7 +278,7 @@ function Header({ join, view, go }: Join & Navigation) {
               <a href={wiki} {...external}>
                 Wiki <ArrowUpRight size={15} />
               </a>
-              <a href="https://www.left4craft.org/shop" {...external}>
+              <a href="https://www.left4craft.com/shop" {...external}>
                 Shop
               </a>
             </>

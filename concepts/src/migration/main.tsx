@@ -156,7 +156,7 @@ function Policies({ privacy }: { privacy: boolean }) {
         <PageTitle eyebrow="Left4Craft">{privacy ? 'Privacy policy' : 'Terms of service'}</PageTitle>
         <Callout>
           Layout sample only. Read the{' '}
-          <a href={'https://left4craft.org/' + (privacy ? 'privacy' : 'tos')}>full document</a> on Left4Craft.
+          <a href={'https://left4craft.com/' + (privacy ? 'privacy' : 'tos')}>full document</a> on Left4Craft.
         </Callout>
         <h2>{privacy ? 'Information we collect' : 'Purchases'}</h2>
         <p>

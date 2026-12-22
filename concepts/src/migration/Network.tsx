@@ -24,8 +24,8 @@ const services = [
   { id: 'survival', name: 'Survival', players: 22 },
   { id: 'creative', name: 'Creative', players: 5 },
   { id: 'partygames', name: 'Party Games', players: 8 },
-  { id: 'website', name: 'Main website', url: 'https://www.left4craft.org/' },
-  { id: 'wiki', name: 'Wiki', url: 'https://wiki.left4craft.org/' },
+  { id: 'website', name: 'Main website', url: 'https://www.left4craft.com/' },
+  { id: 'wiki', name: 'Wiki', url: 'https://wiki.left4craft.com/' },
   { id: 'links', name: 'Short links', url: 'https://l4c.link/' },
   { id: 'downloads', name: 'Downloads', url: 'https://left4craft.download/' },
 ]

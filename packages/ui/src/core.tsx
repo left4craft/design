@@ -60,7 +60,7 @@ export function SearchField({
 }
 
 export function ServerAddress({
-  address = 'mc.left4craft.org',
+  address = 'mc.left4craft.com',
   className,
 }: {
   address?: string
