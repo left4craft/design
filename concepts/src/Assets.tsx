@@ -1,6 +1,6 @@
 import { Download, Flame } from 'lucide-react'
 import { Landscape, Panel } from '@left4craft/ui'
-import { pageScenes } from './pageScenes'
+import { records } from '@left4craft/ui/scenes/records'
 import flame from '@left4craft/ui/assets/server-icon.png'
 import mark from '@left4craft/ui/assets/monogram.png'
 import favicon from '@left4craft/ui/assets/favicon.png'
@@ -23,9 +23,6 @@ import globe from '@left4craft/ui/assets/website.png'
 import tome from '@left4craft/ui/assets/wiki.png'
 import chain from '@left4craft/ui/assets/links.png'
 import chest from '@left4craft/ui/assets/downloads.png'
-import wide from '@left4craft/ui/assets/market-wide.png'
-import medium from '@left4craft/ui/assets/market-medium.png'
-import compact from '@left4craft/ui/assets/market-compact.png'
 import './assets.css'
 
 const marks = [
@@ -46,11 +43,6 @@ const sprites = [
   ['Wiki', 'wiki', tome],
   ['Short links', 'links', chain],
   ['Downloads', 'downloads', chest],
-] as const
-const scenes = [
-  ['Wide', '480 × 96', wide],
-  ['Medium', '320 × 104', medium],
-  ['Compact', '180 × 128', compact],
 ] as const
 function Save({ src, file, label }: { src: string; file: string; label: string }) {
   return (
@@ -133,30 +125,13 @@ export function Assets({ selected, onSelect }: { selected: string; onSelect: (sr
           </Panel>
         ))}
       </div>
-      <h2>Page landscapes</h2>
+      <h2>Page landscape</h2>
       <div className="page-scenes">
-        {pageScenes.map(([title, scene]) => (
-          <figure key={title}>
-            <Landscape draw={scene} />
-            <figcaption>{title}</figcaption>
-          </figure>
-        ))}
+        <figure>
+          <Landscape draw={records} />
+          <figcaption>World archives</figcaption>
+        </figure>
       </div>
-      <h2>Market at sunset</h2>
-      <p>Three compositions keep both stalls in frame as the available space changes.</p>
-      {scenes.map(([label, size, src]) => (
-        <Panel className="scene-art" key={label}>
-          <img
-            width={label === 'Wide' ? 960 : label === 'Medium' ? 640 : 360}
-            src={src}
-            alt={label + ' market scene'}
-          />
-          <div className="art-caption">
-            <Save src={src} file={'market-' + label.toLowerCase()} label={label} />
-            <small>{size}</small>
-          </div>
-        </Panel>
-      ))}
     </main>
   )
 }

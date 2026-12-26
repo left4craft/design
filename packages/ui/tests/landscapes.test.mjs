@@ -4,14 +4,14 @@ import { createHash } from 'node:crypto'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { PageHero, ServerAddress } from '@left4craft/ui'
-import { join } from '@left4craft/ui/scenes/join'
+import { records } from '@left4craft/ui/scenes/records'
 import { frames, width, height } from '../dist/scenes/pixel.js'
 
 test('the page heading and action work before the canvas mounts', () => {
   const html = renderToStaticMarkup(
-    createElement(PageHero, { title: 'Join Left4Craft', scene: join }, createElement(ServerAddress)),
+    createElement(PageHero, { title: 'World archives', scene: records }, createElement(ServerAddress)),
   )
-  assert.match(html, /<h1>Join Left4Craft<\/h1>/)
+  assert.match(html, /<h1>World archives<\/h1>/)
   assert.match(html, /mc\.left4craft\.com/)
   assert.match(html, /<canvas [^>]*width="320" height="96" aria-hidden="true"/)
 })
@@ -44,16 +44,8 @@ function fingerprint(draw, frame) {
   return hash.digest('hex')
 }
 
-const scenes = [
-  'join', 'login', 'vote', 'festival', 'ranks', 'market', 'checkout', 'subscription',
-  'delivery', 'history', 'moderation', 'records', 'report', 'privacy', 'terms',
-]
-for (const name of scenes) {
-  test(name + ' is independently importable and loops on the pixel grid', async () => {
-    const scene = await import('@left4craft/ui/scenes/' + name)
-    const draw = scene[name]
-    const start = fingerprint(draw, 0)
-    assert.notEqual(fingerprint(draw, 13), start)
-    assert.equal(fingerprint(draw, frames), start)
-  })
-}
+test('records loops on the pixel grid', () => {
+  const start = fingerprint(records, 0)
+  assert.notEqual(fingerprint(records, 13), start)
+  assert.equal(fingerprint(records, frames), start)
+})

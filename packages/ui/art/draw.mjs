@@ -342,7 +342,7 @@ function pine(x, base, height, shadow, face = shadow) {
 badges({ start, box, sprite, spark, save })
 
 // The middle of the sky stays clear for live interface text.
-function valley(w, h, phone = false) {
+function valley(w, h) {
   start(w, h)
   const lake = Math.floor(h * 0.77)
   const bands = ['fca07d', 'ffb283', 'ffc489', 'ffd38f', 'ffdf99', 'ffe6a4', 'ffe6a4', 'ffdd94', 'ffca81']
@@ -350,12 +350,12 @@ function valley(w, h, phone = false) {
   for (let i = 0; i < w / 4; i++) {
     const x = random(w),
       y = random(Math.floor(h * 0.5))
-    if (Math.abs(x / w - 0.5) < 0.25 || phone) continue
+    if (Math.abs(x / w - 0.5) < 0.25) continue
     box(x, y, random(20) + 3, 1, random(3) ? 'ffda9f' : 'fff1bb')
     if (i % 3 === 1) box(x - 5, y + 2, random(10) + 1, 1, 'fff1bb')
   }
-  const sun = Math.floor(w * (phone ? 0.65 : 0.712))
-  const sy = Math.floor(h * (phone ? 0.57 : 0.465)),
+  const sun = Math.floor(w * 0.712)
+  const sy = Math.floor(h * 0.465),
     radius = Math.round(h * 0.09)
   for (let dy = -radius; dy <= radius; dy++) {
     const dx = Math.round(Math.sqrt(radius ** 2 - dy ** 2))
@@ -368,7 +368,7 @@ function valley(w, h, phone = false) {
       const t = x / w
       const peak =
         Math.abs(t - 0.5) * 0.56 + Math.sin(t * 25 + layer) * 0.048 + Math.sin(t * 51 + layer * 1.3) * 0.023
-      const y = Math.round(lake - h * ((phone ? 0.105 : 0.14) + peak - layer * 0.052) + noise)
+      const y = Math.round(lake - h * (0.14 + peak - layer * 0.052) + noise)
       box(x, y, 1, lake - y, color)
       if (layer > 1 && random(3) === 1) box(x, y - random(5), 1, 6, color)
     }
@@ -381,7 +381,7 @@ function valley(w, h, phone = false) {
   }
   for (const side of [0, 1]) {
     const edge = (x) => (side ? w - x - 1 : x)
-    const size = phone ? 0.26 : 0.205
+    const size = 0.205
     for (let x = 0; x < w * 0.41; x++) {
       let y = Math.round(lake - 3 + Math.pow(x / (w * 0.38), 2) * h * 0.24) + random(2)
       box(edge(x), y, 1, h - y, 'd')
@@ -389,10 +389,10 @@ function valley(w, h, phone = false) {
     }
     for (let i = 0; i < w / 18; i++) {
       const x = random(Math.floor(w * size))
-      const ht = (1 - x / (w * size)) * (phone ? 0.26 : 0.49) * h + random(11) + 6
+      const ht = (1 - x / (w * size)) * 0.49 * h + random(11) + 6
       pine(edge(x), lake + 3, Math.floor(ht), 'f', 't')
     }
-    pine(edge(Math.floor(w * 0.036)), lake + 8, Math.floor(h * (phone ? 0.41 : 0.71)), 'd', 'f')
+    pine(edge(Math.floor(w * 0.036)), lake + 8, Math.floor(h * 0.71), 'd', 'f')
   }
   for (let x = 0; x < w; x++) {
     const y = h - Math.floor(h * (0.075 + 0.075 * Math.abs(Math.cos((2 * Math.PI * x) / w)))) + random(3)
@@ -400,109 +400,6 @@ function valley(w, h, phone = false) {
     if (random(2)) box(x, y, 1, random(4) + 1, 'd')
     if (!random(5)) box(x, y - 1, random(5) + 1, 1, 't')
   }
-}
-function lantern(x, y) {
-  box(x - 1, y - 3, 3, 4, 'b')
-  box(x - 3, y, 7, 9, 'b')
-  box(x - 2, y + 1, 5, 6, 'o')
-  box(x - 1, y + 2, 3, 4, 'y')
-  box(x - 1, y + 2, 2, 3, 'h')
-  box(x - 2, y + 7, 5, 1, 'u')
-}
-function chest(x, y) {
-  box(x, y + 2, 20, 13, 'k')
-  box(x + 2, y, 16, 15, 'b')
-  box(x + 1, y + 2, 18, 4, 'w')
-  box(x + 2, y + 1, 15, 3, 'u')
-  box(x + 1, y + 7, 18, 6, 'w')
-  box(x + 1, y + 7, 16, 2, 'u')
-  for (const dx of [3, 15]) {
-    box(x + dx, y + 1, 2, 12, 'o')
-    box(x + dx, y + 1, 2, 2, 'y')
-    box(x + dx, y + 6, 2, 1, 'b')
-  }
-  box(x + 8, y + 5, 4, 5, 'b')
-  box(x + 8, y + 5, 4, 3, 'a')
-  box(x + 9, y + 6, 1, 2, 'v')
-}
-function stall(cx, base, green) {
-  const x = cx - 31,
-    top = base - 49
-  box(x + 6, top + 8, 50, 41, 'b')
-  box(x + 9, top + 13, 44, 23, 'v')
-  for (const dx of [6, 51]) {
-    box(x + dx, top + 20, 5, 28, 'w')
-    box(x + dx + 1, top + 20, 1, 28, 'u')
-  }
-  box(x + 29, top - 9, 2, 11, 'v')
-  box(x + 31, top - 9, 9, 5, 'e')
-  box(x + 31, top - 9, 9, 1, 'a')
-  box(x + 40, top - 8, 3, 3, 'r')
-  const paint = green ? ['l', 'g', 'j', 't'] : ['a', 's', 'e', 'r']
-  for (let j = 0; j < 16; j++) {
-    let inset = Math.floor((15 - j) * 0.53)
-    box(x + inset - 1, top + j, 64 - inset * 2, 1, 'b')
-    for (let i = 0; i < 7; i++) {
-      const n = Math.round(((62 - inset * 2) / 7) * i),
-        end = Math.round(((62 - inset * 2) / 7) * (i + 1))
-      const tone = j === 1 ? 0 : j < 10 ? 1 : j === 10 ? 0 : 2
-      box(x + inset + n, top + j, end - n, 1, i % 2 ? ['h', 'ffe3a6', 'd99960'][tone] : paint[tone])
-    }
-  }
-  for (let i = 0; i < 7; i++) {
-    const left = x + i * 9
-    box(left - 1, top + 15, 10, 5, 'b')
-    box(left + 1, top + 19, 6, 2, 'b')
-    box(left, top + 15, 8, 4, i % 2 ? 'u' : paint[3])
-    box(left, top + 15, 8, 2, i % 2 ? 'a' : paint[2])
-  }
-  lantern(cx - 15, top + 22)
-  lantern(cx + 15, top + 22)
-  box(x + 4, base - 13, 54, 12, 'b')
-  for (let j = 0; j < 3; j++) {
-    box(x + 6, base - 12 + j * 4, 50, 3, 'w')
-    box(x + 6, base - 12 + j * 4, 49, 1, 'u')
-  }
-  box(x + 3, base - 15, 56, 3, 'b')
-  box(x + 3, base - 15, 56, 1, 'o')
-  // Two tiers of fruit fit between the lanterns.
-  for (let i = 0; i < 7; i++) {
-    const px = cx - 12 + (i < 3 ? 3 + i * 6 : (i - 3) * 6)
-    const py = base - (i < 3 ? 24 : 20) - random(2)
-    const bright = green ? 'l' : 's'
-    const shade = green ? 'j' : 'r'
-    box(px + 1, py - 1, 4, 6, 'b')
-    box(px - 1, py + 1, 8, 4, 'b')
-    box(px, py + 1, 6, 3, shade)
-    box(px + 1, py, 4, 5, shade)
-    box(px + 1, py, 3, 3, bright)
-    box(px + 1, py + 1, 1, 1, green ? 'm' : 'y')
-    box(px + 3, py - 2, 2, 2, 't')
-  }
-  box(cx - 15, base - 16, 30, 1, 'u')
-  for (const dx of [-25, -8, 6, 23]) {
-    box(cx + dx, base - 12, 2, 11, 'v')
-    box(cx + dx, base - 12, 1, 10, 'o')
-    box(cx + dx, base - 11, 1, 1, 'w')
-    box(cx + dx, base - 4, 1, 1, 'w')
-  }
-  chest(green ? x - 4 : x + 46, base - 12)
-  for (const dx of green ? [31, 36] : [-31, -36]) {
-    box(cx + dx, base - 6 - random(4), 1, 8, 'j')
-    box(cx + dx - 1, base - 6, 3, 2, 'l')
-    spark(cx + dx, base - 9)
-  }
-}
-for (const [size, w, h, margin] of [
-  ['wide', 480, 96, 65],
-  ['medium', 320, 104, 44],
-  ['compact', 180, 128, 41],
-]) {
-  const phone = size === 'compact'
-  valley(w, h, phone)
-  stall(margin, h - 8, true)
-  stall(w - margin, h - 8, false)
-  save('market-' + size)
 }
 
 // Server listing: custom bitmap lettering, drawn at native size.

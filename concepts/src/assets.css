@@ -101,11 +101,10 @@
   color: var(--l4c-muted);
   font-size: 13px;
 }
-.artboard .listing,
-.artboard .scene-art {
+.artboard .listing {
   margin: 16px 0;
 }
-.artboard :is(.listing, .scene-art) img {
+.artboard .listing img {
   margin: 4px auto 20px;
 }
 .artboard .modes-art .l4c-panel {

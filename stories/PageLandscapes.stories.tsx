@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { PageHero, ServerAddress } from '@left4craft/ui'
-import { pageScenes } from '../concepts/src/pageScenes'
+import { records } from '@left4craft/ui/scenes/records'
 
 const meta = {
-  title: 'Ember Pixel/Page landscapes',
+  title: 'Ember Pixel/Page header',
   component: PageHero,
-  args: { animated: true, title: pageScenes[0][0], scene: pageScenes[0][1] },
+  args: { animated: true, title: 'World archives', scene: records },
   argTypes: { scene: { control: false } },
   decorators: [
     (Story) => (
@@ -18,16 +18,6 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-
-export const AllPages: Story = {
-  render: ({ animated }) => (
-    <>
-      {pageScenes.map(([title, scene]) => (
-        <PageHero key={title} scene={scene} title={title} animated={animated} />
-      ))}
-    </>
-  ),
-}
 
 export const WithAction: Story = {
   render: (args) => (

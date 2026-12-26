@@ -1093,6 +1093,10 @@ body:has(dialog[open]) {
   height: 100%;
   image-rendering: pixelated;
 }
+.valley > canvas {
+  height: 100%;
+  object-fit: cover;
+}
 .hero > .valley {
   position: absolute;
   inset: auto 0 0;

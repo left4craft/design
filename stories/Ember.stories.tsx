@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
-  Campfire,
   Badge,
   Button,
   ButtonLink,
@@ -8,7 +7,6 @@ import {
   Panel,
   SearchField,
   ServerAddress,
-  StoreBanner,
 } from '@left4craft/ui'
 
 export default { title: 'Ember Pixel/Patterns' } satisfies Meta
@@ -40,18 +38,6 @@ export const ModeCards: StoryObj = {
   ),
 }
 
-export const ResponsiveMarket: StoryObj = {
-  render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24 }}>
-      {[1200, 680, 340].map((width) => (
-        <div key={width} style={{ width, maxWidth: '100%' }}>
-          <StoreBanner />
-        </div>
-      ))}
-    </div>
-  ),
-}
-
 export const JoinServer: StoryObj = {
   render: () => (
     <Panel style={{ maxWidth: 500 }}>
@@ -72,13 +58,5 @@ export const Controls: StoryObj = {
       <Button disabled>Unavailable</Button>
       <SearchField label="Search guides" placeholder="Search guides" />
     </Panel>
-  ),
-}
-
-export const Lakeside: StoryObj = {
-  render: () => (
-    <div style={{ height: 'clamp(440px,55vw,740px)' }}>
-      <Campfire />
-    </div>
   ),
 }

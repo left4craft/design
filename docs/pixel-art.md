@@ -12,15 +12,7 @@ Ember Pixel should feel like coming back to a small lakeside server at sunset. S
 | Browser icon | 16 × 16 transparent | Recompose the main silhouette. Combine small details into one or two clusters. Leave transparent corners. |
 | Server icon | 64 × 64 opaque | One bold subject inside a stepped spruce frame. Keep key details inside the central 52px. Inspect at 32 and 64 pixels. |
 | Listing banner | 468 × 60 opaque | Anchor a fire left and cabin right. Keep the central half quiet for the name and address. |
-| Wide market | 480 × 96 | Stall centers at x = 65 and 415. Keep the center 50% clear through the top 55% of the image. |
-| Medium market | 320 × 104 | Stall centers at x = 44 and 276. Bring trees toward the edges. |
-| Compact market | 180 × 128 | Put stalls at the bottom. Reserve the upper 38% for text. |
 | Page or status header | 320 × 96 | Center the subject near (220, 50). Keep important features between x = 145–285 and y = 20–80. The left edge fades on desktop and the top fades on phones. |
-| Homepage | Responsive canvas | Draw the full sky and both banks for the actual aspect ratio. Keep the fire and cabin low on opposite sides. |
-
-The store uses container widths of 860px and 560px to switch compositions. Test one pixel either side of each breakpoint. Use the complete image at its natural ratio. A central crop would lose the stalls.
-
-[Compare the three market compositions](../concepts/previews/pixel/assets.png)
 
 ## Draw a matched pair
 
@@ -61,7 +53,7 @@ Pick one material row, one ink and a highlight for a sprite. Aim for 6–12 opaq
 
 ## Motion in landscapes
 
-The [Campfire component](../packages/ui/src/Campfire.tsx) draws the whole scene on resize. During playback it restores a cached strip near the horizon and paints only small changes. Keep the headline, silhouettes, shore and overall brightness steady. The poster frame should work on its own.
+The [shared canvas](../packages/ui/src/Landscape.tsx) redraws each scene at 8 frames per second. Keep the headline, silhouettes, shore and overall brightness steady. The poster frame should work on its own.
 
 | Element | Motion |
 | --- | --- |
@@ -70,13 +62,13 @@ The [Campfire component](../packages/ui/src/Campfire.tsx) draws the whole scene 
 | Water | Move thin horizontal glints by up to two pixels. Use warmer, brighter strokes directly under the sun. Clip changes to open water so the banks remain still. |
 | Chimney | Let small translucent puffs rise over six seconds in the same breeze as the sparks. |
 
-Use animated landscapes sparingly. A still image keeps small icons, server listings and product choices easy to compare. Use `<Campfire animated={false} />` for a static render. The component honors changes to `prefers-reduced-motion` and pauses when the scene scrolls out of view or the document is hidden. Test those transitions, then inspect at least one loop on narrow and wide screens.
+Use animated landscapes sparingly. A still image keeps small icons, server listings and product choices easy to compare. Pass `animated={false}` for a static render. The component honors changes to `prefers-reduced-motion` and pauses when the scene scrolls out of view or the document is hidden. Test those transitions, then inspect at least one loop on narrow and wide screens.
 
 ### Adding a page landscape
 
-1. Add a named drawing function in [scenes](../packages/ui/src/scenes) using the same name as its file. Start with [the covered bridge](../packages/ui/src/scenes/join.ts). Use a fixed seed and draw the full canvas on each frame. Keep the seed independent of the animation.
+1. Add a named drawing function in [scenes](../packages/ui/src/scenes) using the same name as its file. Start with [the lakeside cabin](../packages/ui/src/scenes/online.ts). Use a fixed seed and draw the full canvas on each frame. Keep the seed independent of the animation.
 2. Use `frames` from `./pixel.js` for the 12-second loop. Frame 96 should reproduce frame zero. The [shared canvas](../packages/ui/src/Landscape.tsx) handles timing, visibility and motion preferences.
-3. Run `pnpm ui` to generate the JavaScript and declaration, then add the import to [the gallery](../concepts/src/pageScenes.ts). The explorer shows full frames and Storybook shows the header crops. Only the gallery needs every scene at once.
+3. Run `pnpm ui` to generate the JavaScript and declaration, then check it in Storybook.
 4. Check the first frame and the loop in both displays. Test the header at container widths of 320, 680, 681 and 1160 pixels. Run `pnpm test` and include the source and compiled files together.
 
 ## Briefs for new artwork
@@ -93,13 +85,13 @@ Start with the nearest small reference from [the PNG set](../packages/ui/assets)
 
 ### Example for a scene
 
-> Draw a 480 × 96 pixel panorama of a lakeside festival at sunset. Put a small timber stage on the left bank and a lit food cart on the right. Show both roofs and their bases completely. Use dark pine framing, violet mountain layers, golden horizontal reflections and warm square lamps. Keep the central half of the sky clear for a live page title. Use whole-pixel steps, crisp flat clusters and a quiet foreground. Omit text, UI, logos, photographic lighting, blur and depth of field.
+> Draw a 320 × 96 pixel panorama of a lakeside festival at sunset. Put a small timber stage on the left bank and a lit food cart on the right. Show both roofs and their bases completely. Use dark pine framing, violet mountain layers, golden horizontal reflections and warm square lamps. Keep the central half of the sky clear for a live page title. Use whole-pixel steps, crisp flat clusters and a quiet foreground. Omit text, UI, logos, photographic lighting, blur and depth of field.
 
-For the small version, specify a fresh 180 × 128 composition. Move each subject into a lower corner, preserve the horizon and leave the first 49 rows calm. Generated references can suggest silhouettes. Check the actual grid, color count and alpha in the finished master, even if the brief specified them.
+Generated references can suggest silhouettes. Check the actual grid, color count and alpha in the finished master, even if the brief specified them.
 
 ## From sketch to export
 
-1. Add a 16-row sprite to `icons` in [draw.mjs](../packages/ui/art/draw.mjs). Each character selects a palette entry and a dot leaves a clear pixel. A row such as `.....kmlggk.....` has 16 cells. For a scene, reuse `valley`, `pine`, `lantern` and the seeded drawing helpers. The responsive [homepage renderer](../packages/ui/src/Campfire.tsx) uses the same approach.
+1. Add a 16-row sprite to `icons` in [draw.mjs](../packages/ui/art/draw.mjs). Each character selects a palette entry and a dot leaves a clear pixel. A row such as `.....kmlggk.....` has 16 cells. For a scene, reuse `valley`, `pine` and the seeded drawing helpers.
 2. Register new icon pairs in [art.test.mjs](../packages/ui/tests/art.test.mjs) or add single assets to [system.test.mjs](../packages/ui/tests/system.test.mjs). Run `pnpm art`, then `pnpm test`. Commit both the source and PNG. Running the exporter overwrites generated PNGs.
 3. Display sprites at 1×, 2× or 4× with `image-rendering: pixelated`. Keep the PNG at native size. Use nearest-neighbor for review enlargements. Never save an enlarged screenshot as the master.
 4. Inspect the silhouette on both forest surfaces, compare neighboring sprites at equal scale and check alpha against a light background. Review scene edges, heading contrast and mobile wrapping in Storybook. Test the listing at 468 × 60 and the favicon at 16 × 16.

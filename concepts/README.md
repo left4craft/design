@@ -29,4 +29,4 @@ For a toolbar-free view, append `?clean&theme=pixel&view=store` to the preview U
 - [Landscapes](previews/landscapes/homepages.jpg) includes Campfire, Meadow, Lantern Lodge and Starfall.
 - [Earlier concepts](previews/earlier/homepages.jpg) includes Golden Hour, Block Party, Campfire and Build Crew.
 
-This React and Tailwind 4 workspace app uses the logo, player portraits, earlier concepts’ Avalon photos and skins from left4web. The UI package draws the lakeside scene and supplies the market and mode sprites. LegacyItem.tsx preserves the early sprites. Pages.tsx contains the sample screens and their original pixel illustrations.
+This React and Tailwind 4 workspace app uses the logo, player portraits, earlier concepts’ Avalon photos and skins from left4web. The UI package draws the landscapes and supplies the mode sprites. LegacyItem.tsx preserves the early sprites. Pages.tsx contains the sample screens and their original pixel illustrations.
