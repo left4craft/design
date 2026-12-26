@@ -1,5 +1,4 @@
 import { type ComponentProps, type ReactNode } from 'react';
-export { Campfire } from './Campfire.js';
 type Action = {
     variant?: 'primary' | 'secondary';
     size?: 'regular' | 'small';
@@ -27,8 +26,4 @@ export declare function GameModeCard({ mode, name, className, children, ...props
     href: string;
     children: ReactNode;
 }): import("react").JSX.Element;
-export declare function StoreBanner({ title, subtitle, className, }: {
-    title?: string;
-    subtitle?: string;
-    className?: string;
-}): import("react").JSX.Element;
+export {};

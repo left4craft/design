@@ -17,7 +17,8 @@ import {
   Trees,
   X,
 } from 'lucide-react'
-import { Campfire, Button, ButtonLink, SearchField, Panel, StoreBanner } from '@left4craft/ui'
+import { Button, ButtonLink, Landscape, Panel, SearchField } from '@left4craft/ui'
+import { online } from '@left4craft/ui/scenes/online'
 
 const ranks = [
   {
@@ -136,7 +137,7 @@ const faq = [
   ],
   ['Can I cancel at any time?', 'Yes. You can cancel during the trial or before the next renewal.'],
 ]
-export function Store({ pixel }: { pixel: boolean }) {
+export function Store() {
   const [annual, setAnnual] = useState(false)
   const [choice, choose] = useState(0)
   const summary = useRef<HTMLDialogElement>(null)
@@ -144,17 +145,15 @@ export function Store({ pixel }: { pixel: boolean }) {
   const selected = ranks[choice]
   return (
     <div className="wrap subpage store">
-      {pixel ? (
-        <StoreBanner />
-      ) : (
-        <section className="storeBanner">
-          <Campfire className="valley" />
-          <div>
-            <h1>Server store</h1>
-            <p>Help keep Left4Craft free to play.</p>
-          </div>
-        </section>
-      )}
+      <section className="storeBanner">
+        <div className="valley">
+          <Landscape draw={online} />
+        </div>
+        <div>
+          <h1>Server store</h1>
+          <p>Help keep Left4Craft free to play.</p>
+        </div>
+      </section>
       <div className="rackHead">
         <div>
           <h2>Server ranks</h2>

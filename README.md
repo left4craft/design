@@ -68,22 +68,18 @@ export function StartPlaying() {
 
 ## Animated page headers
 
-Choose a scene in **Ember Pixel → Page landscapes** in Storybook. Import it directly in the route that uses it so the other illustrations stay out of that page's bundle.
+`PageHero` puts the page's `h1` over an animated scene. The storage browser uses `records`. Import a scene in the route that uses it.
 
 ```tsx
-import { PageHero, ServerAddress } from '@left4craft/ui'
-import { join } from '@left4craft/ui/scenes/join'
+import { PageHero } from '@left4craft/ui'
+import { records } from '@left4craft/ui/scenes/records'
 
-export function JoinHeader() {
-  return (
-    <PageHero scene={join} title="Join Left4Craft">
-      <ServerAddress />
-    </PageHero>
-  )
+export function Archives() {
+  return <PageHero scene={records} title="World archives" />
 }
 ```
 
-`PageHero` renders the page's `h1`. Children are optional. Use `<Landscape draw={join} />` for the full illustration without a heading. Both components support `animated={false}` and pause for reduced motion, hidden tabs and offscreen canvases. The [migration map](docs/migration.md) lists the scenes by route.
+Children are optional. Use `<Landscape draw={records} />` for the full illustration without a heading. Both components support `animated={false}` and pause for reduced motion, hidden tabs and offscreen canvases. Left4Web uses screenshots of the server instead and has its own `PhotoHero`.
 
 ## Cutting a Git release
 
@@ -103,7 +99,7 @@ The root manifest exports the library from `packages/ui`. The local explorer use
 | Hierarchy | Body 15–17px with generous line spacing. Section headings 23–33px at weight 800. Leave the pixel face off tables and form labels. |
 | Spacing | Use 4px increments, 16–24px gutters and 24px panel padding. Controls use 10px radii and panels use 16px. |
 | Cards | Center one 64px mode sprite over each title. Allow at least 20px of clearance above cards and 40px between stacked rows. Keep the whole card a single link. |
-| Scenes | Keep headings in HTML. Give the lakeside canvas a parent with a defined height. Use the market banner for shallow containers. |
+| Scenes | Keep headings in HTML. |
 
 ## Library boundaries
 
@@ -111,7 +107,7 @@ The [React entry point](packages/ui/src/index.ts) exports the shared components.
 
 | Module | Contents |
 | --- | --- |
-| [Core](packages/ui/src/core.tsx) | Buttons, panels, badges, address copying, mode cards and scenes |
+| [Core](packages/ui/src/core.tsx) | Buttons, panels, badges, address copying, and mode cards |
 | [Page headers](packages/ui/src/PageHero.tsx) | Responsive page titles and animated [landscapes](packages/ui/src/scenes) |
 | [Patterns](packages/ui/src/patterns.tsx) | Navigation, forms, dialog, tables, pagination, guide navigation, commands and article styles |
 | [Commerce](packages/ui/src/commerce.tsx) | Sign-in, account actions, products, cart, recipient verification and voting links |
@@ -122,4 +118,4 @@ Wrap new screens in `<div className="l4c-theme">` for the shared page styles. Ad
 
 [Six icon pairs](concepts/previews/pixel/icons.png) include the campfire, L4 grove, sunset, lantern, lodge and sky island. Both sizes are drawn separately. The explorer uses the original website logo and lets you preview different browser icons until reload. Use `@left4craft/ui/assets/server-icon.png` or any other path under [assets](packages/ui/assets).
 
-The lakeside scene animates at eight frames per second when visible. It honors reduced motion. Use `<Campfire animated={false} />` for still scenes. See the [art guide](docs/pixel-art.md) for native dimensions, color ramps, timing and export instructions.
+See the [art guide](docs/pixel-art.md) for native dimensions, color ramps, timing and export instructions.

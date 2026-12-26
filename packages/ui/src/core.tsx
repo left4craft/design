@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { ArrowUpRight, Check, Copy, Search } from 'lucide-react'
 
-export { Campfire } from './Campfire.js'
-
 type Action = {
   variant?: 'primary' | 'secondary'
   size?: 'regular' | 'small'
@@ -112,24 +110,5 @@ export function GameModeCard({
       <p>{children}</p>
       <ArrowUpRight aria-hidden size={31} />
     </a>
-  )
-}
-
-export function StoreBanner({
-  title = 'Server store',
-  subtitle = 'Help keep Left4Craft free to play.',
-  className,
-}: {
-  title?: string
-  subtitle?: string
-  className?: string
-}) {
-  return (
-    <section className={classes('l4c-market', className)}>
-      <div>
-        <h1>{title}</h1>
-        <p>{subtitle}</p>
-      </div>
-    </section>
   )
 }

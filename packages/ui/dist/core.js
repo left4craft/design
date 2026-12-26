@@ -1,7 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Search } from 'lucide-react';
-export { Campfire } from './Campfire.js';
 function classes(...values) {
     return values.filter(Boolean).join(' ');
 }
@@ -47,7 +46,4 @@ export function ModeSprite({ mode }) {
 }
 export function GameModeCard({ mode, name, className, children, ...props }) {
     return (_jsxs("a", { className: classes('l4c-panel', 'l4c-mode', className), ...props, children: [_jsx(ModeSprite, { mode: mode }), _jsx("h3", { children: name }), _jsx("p", { children: children }), _jsx(ArrowUpRight, { "aria-hidden": true, size: 31 })] }));
-}
-export function StoreBanner({ title = 'Server store', subtitle = 'Help keep Left4Craft free to play.', className, }) {
-    return (_jsx("section", { className: classes('l4c-market', className), children: _jsxs("div", { children: [_jsx("h1", { children: title }), _jsx("p", { children: subtitle })] }) }));
 }

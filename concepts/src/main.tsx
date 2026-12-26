@@ -1,13 +1,14 @@
 import {
-  Campfire,
   Badge,
   Button,
   ButtonLink,
   GameModeCard,
+  Landscape,
   Panel,
   SearchField,
   ServerAddress,
 } from '@left4craft/ui'
+import { online } from '@left4craft/ui/scenes/online'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -358,7 +359,7 @@ function Hero({ dir, join, go }: { dir: string } & Join & Pick<Navigation, 'go'>
         </div>
       )}
       <Header join={join} view="page" go={go} />
-      {isStudy(dir) && <Campfire className="valley" />}
+      {isStudy(dir) && <div className="valley"><Landscape draw={online} /></div>}
       {isWorld(dir) && <WorldArt name={dir} />}
       <div className="wrap heroBody">
         <div className="intro">
@@ -552,7 +553,7 @@ function Samples({ n, join }: { n: number } & Join) {
             </div>
           ) : isStudy(d.id) ? (
             <div className="sceneSample">
-              <Campfire className="valley" />
+              <div className="valley"><Landscape draw={online} /></div>
             </div>
           ) : d.id === 'crew' ? (
             <div className="crewSample">
@@ -729,7 +730,7 @@ function App() {
             {view !== 'page' ? (
               <>
                 <Header join={join} go={go} view={view} />
-                {view === 'store' ? <Store pixel={dir === 'pixel'} /> : view === 'bans' ? <Bans /> : <Wiki />}
+                {view === 'store' ? <Store /> : view === 'bans' ? <Bans /> : <Wiki />}
               </>
             ) : (
               <>

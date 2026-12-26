@@ -6,15 +6,15 @@ Run `pnpm build:preview` in the design repo. Open `concepts/dist/migration.html`
 
 ## Website
 
-Reviewed the public routes and components in `left4web/pages` and `left4web/components`. The onboarding counter and FizzBuzz exercises are development examples. They need only ordinary buttons and text. API routes and metadata have no independent visual surface.
+Reviewed the public routes and components in `left4web/pages` and `left4web/components`. API routes and metadata have no independent visual surface.
 
 | Routes | Building blocks | Try it |
 | --- | --- | --- |
-| Shared chrome, home | SiteHeader, SiteFooter, PageTitle, Button, ButtonLink, Panel, Badge, PlayerIdentity, Campfire, ModeSprite, GameModeCard, ServerAddress | [Home](../concepts/previews/pixel/home.jpg) · [Phone](../concepts/previews/pixel/home-mobile.jpg) |
+| Shared chrome, home | SiteHeader, SiteFooter, PageTitle, Button, ButtonLink, Panel, Badge, PlayerIdentity, ModeSprite, GameModeCard, ServerAddress | [Home](../concepts/previews/pixel/home.jpg) · [Phone](../concepts/previews/pixel/home-mobile.jpg) |
 | Join | Steps, Disclosure, Command, Callout, Gallery | [Join](../concepts/previews/migration/join.jpg) · [Phone](../concepts/previews/migration/join-mobile.jpg) |
 | Login and account bar | LoginForm, AccountBar, TextField, Feedback. The provider action accepts custom content. | [Login](../concepts/previews/migration/login.jpg) · [Phone](../concepts/previews/migration/login-mobile.jpg) |
 | Vote, vote/finished | VoteList, Feedback, Callout. Track opened links separately from confirmed votes. | [Vote](../concepts/previews/migration/vote.jpg) · [Phone](../concepts/previews/migration/vote-mobile.jpg) |
-| Shop, products, details | StoreBanner, ProductCard, SegmentedControl, Gallery, Modal, ElapsedTime, Disclosure | [Products](../concepts/previews/migration/shop.jpg) · [Phone](../concepts/previews/migration/shop-mobile.jpg) |
+| Shop, products, details | ProductCard, SegmentedControl, Gallery, Modal, ElapsedTime, Disclosure | [Products](../concepts/previews/migration/shop.jpg) · [Phone](../concepts/previews/migration/shop-mobile.jpg) |
 | Product and subscription checkout, success | Cart, QuantityInput, RecipientForm, Checkbox, PlayerIdentity, Feedback | [Checkout](../concepts/previews/migration/checkout.jpg) · [Phone](../concepts/previews/migration/checkout-mobile.jpg) |
 | Purchase history and receipts | PurchaseHistory, AccountBar, Modal, Feedback | [History](../concepts/previews/migration/history.jpg) · [Phone](../concepts/previews/migration/history-mobile.jpg) |
 | Punishments list, history for/by, detail | ModerationTable, Pagination, SelectField, SearchField, SegmentedControl, PlayerIdentity, Modal | [History](../concepts/previews/migration/bans.jpg) · [Phone](../concepts/previews/migration/bans-mobile.jpg) |
@@ -26,26 +26,7 @@ The moderation view demonstrates client filtering on fixtures. Use the actual ap
 
 ### Website illustrations
 
-The [PageHero example](../README.md#animated-page-headers) pairs a scene with one live title. Keep the title specific to the task. For example, use “Purchase history” once in the header and go straight to the receipts. The artwork is decorative and should never carry prices, status or instructions.
-
-| Route or view | Scene export | Illustration |
-| --- | --- | --- |
-| `/` | `Campfire` from the main package | Lakeside campsite |
-| `/join` | `join` | Covered bridge |
-| `/login` | `login` | Mailbox |
-| `/vote` | `vote` | Balloon fair |
-| `/vote/finished` | `festival` | Lanterns above the lake |
-| `/shop` | `ranks` | Hilltop keep |
-| `/shop/products` | `market` | Treasure stall |
-| `/shop/products/checkout` | `checkout` | Parcel cart |
-| `/shop/subscription/checkout` | `subscription` | Clock tower |
-| `/shop/success` | `delivery` | Cargo airship |
-| `/shop/history` | `history` | Shop ledger |
-| `/punishments` and paged lists | `moderation` | Watchtower |
-| Player history for or by a player | `records` | Archive |
-| Individual punishment | `report` | Sealed report |
-| `/privacy` | `privacy` | Hidden waterfall |
-| `/tos` | `terms` | Town hall |
+Left4Web uses screenshots of the server for its page banners. They live in `left4web/public/images/banners`.
 
 ## Wiki
 

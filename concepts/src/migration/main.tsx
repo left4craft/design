@@ -5,8 +5,8 @@ import {
   Button,
   ButtonLink,
   Callout,
-  Campfire,
   Disclosure,
+  Landscape,
   PageTitle,
   Panel,
   ServerAddress,
@@ -17,6 +17,7 @@ import {
   VoteList,
   type ColorTheme,
 } from '@left4craft/ui'
+import { online } from '@left4craft/ui/scenes/online'
 import { Gamepad2, Heart } from 'lucide-react'
 import logo from '../art/logo.png'
 import { Network } from './Network'
@@ -91,7 +92,7 @@ function Join() {
           <ServerAddress />
         </Panel>
         <div className="scenery">
-          <Campfire />
+          <Landscape draw={online} />
         </div>
       </div>
       <section>

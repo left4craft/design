@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Button, ButtonLink, GameModeCard, SearchField, ServerAddress, ServiceSprite, StoreBanner } from '@left4craft/ui'
+import { Button, ButtonLink, GameModeCard, SearchField, ServerAddress, ServiceSprite } from '@left4craft/ui'
 
 const render = (component, props) => renderToStaticMarkup(createElement(component, props))
 test('actions preserve native semantics', () => {
@@ -16,13 +16,12 @@ test('actions preserve native semantics', () => {
   assert.match(render(ButtonLink, { href: '/wiki' }), /^<a .*href="\/wiki"/)
   assert.match(render(SearchField, { label: 'Find a guide' }), /aria-label="Find a guide"/)
 })
-test('server, mode and store text render without browser APIs', () => {
+test('server and mode text render without browser APIs', () => {
   assert.match(render(ServerAddress, {}), /mc\.left4craft\.com/)
   assert.match(
     render(GameModeCard, { name: 'Creative', mode: 'creative', href: '/creative', children: 'Build a home' }),
     /<h3>Creative<\/h3><p>Build a home<\/p>/,
   )
-  assert.match(render(StoreBanner, {}), /<h1>Server store<\/h1>/)
 })
 test('art masters reproduce all checked-in exports', () => {
   execFileSync(process.execPath, [fileURLToPath(new URL('../art/draw.mjs', import.meta.url)), '--check'])
@@ -49,9 +48,6 @@ const sizes = {
   survival: [16, 16],
   creative: [16, 16],
   partygames: [16, 16],
-  'market-wide': [480, 96],
-  'market-medium': [320, 104],
-  'market-compact': [180, 128],
 }
 for (const [name, expected] of Object.entries(sizes)) {
   test(name + ' has the right grid and hard edges', () => {
